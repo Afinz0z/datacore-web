@@ -36,7 +36,7 @@ jobs:
             \( -type d -o -type l -o -name '*.py' -o -name '*.pyc' -o -name '*.so' -o -name '*.pyd' \) \
             ! -name content ! -name __pycache__ \
             ! -name build_extra.py ! -name build_pages.py ! -name build_products.py ! -name build_services.py \
-            ! -name check_live.py ! -name check_site.py ! -name import_products.py ! -name make_thumbs.py \
+            ! -name check_live.py ! -name check_site.py ! -name export_content.py ! -name import_products.py ! -name make_thumbs.py \
             ! -name product_data.py -print; find . -name '*.pyc' -print; } | sort -u)
           if [ -n "$extra" ]; then
             echo "::error::Unexpected Python files or folders in _build:"

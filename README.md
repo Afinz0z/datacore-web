@@ -67,6 +67,7 @@ new-live-site-design/          the site — static pages and assets
     build_products.py          products catalogue
     build_services.py          38 service-detail pages
     build_extra.py             terms / privacy / 404, sitemap, robots, llms.txt
+    export_content.py          all content as CSV + JSON for another CMS (writes outside the repo)
   assets1/  fonts/  imgserver/  images, fonts, media (third-party libraries in assets1/vendor/)
   readme.txt                   plain-language guide for non-technical readers
 .pages.yml                     Pages CMS configuration

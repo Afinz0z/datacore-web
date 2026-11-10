@@ -170,6 +170,25 @@ for the architecture, the build and the deploy.
   page has drawn. Both are
   stamped with a hash of their contents, so a new import is never served from a stale cache.
 
+## Exporting content for another CMS
+
+- `_build/export_content.py` writes every article, case study, showcase project, service page, solution page,
+  the FAQ, the glossary and the whole product catalogue, in English and Arabic, as CSV files plus one
+  `content.json`, with a `README.txt` that describes each table and column:
+
+  ```bash
+  cd new-live-site-design/_build
+  python export_content.py ../../../content-export
+  ```
+
+- The folder must be outside the repository; the script refuses one inside it, so an export is never committed
+  or published. It only reads: nothing in the repository changes.
+- Page bodies come out as plain HTML (`h2`, `p`, `ul`, `li`), lists as separate tables keyed by slug or part
+  number, and images as paths under `new-live-site-design/` with a list of every file to copy. Products are
+  exported as the site shows them (`build_products.py` loads them), so the export and the site always agree.
+- Text written into the generators themselves (home, about, contact, menus, buttons, the FAQ on each service
+  page) is not content data and is not exported.
+
 ## Checks and visitor reports
 
 - Every build runs `_build/check_site.py` before it deploys: each local link, image, script, stylesheet and
