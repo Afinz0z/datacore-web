@@ -2,6 +2,10 @@
  "slug": "auditorium",
  "order": 4,
  "img": "assets1/images/dc-proj-auditorium.webp",
+ "disc": [
+  "audio-visual-solutions",
+  "digital-signage-amp-video-walls"
+ ],
  "en": {
   "name": "University auditorium AV: Arab Open University",
   "client": "Arab Open University",

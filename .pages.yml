@@ -1,6 +1,12 @@
-# Pages CMS configuration (pagescms.org). Edits here commit to the repo and the
-# GitHub Action rebuilds & deploys the site (~2 min). Covers Insights, Projects,
-# Products. Arabic field labels are bilingual (العربية + English). See CMS-PLAN.md.
+# Pages CMS configuration (pagescms.org). Saving in the CMS commits to the repository, and the
+# GitHub Action rebuilds and deploys the site in about two minutes.
+#
+# The menu has five parts: Home, About and Careers; Projects; Services; Articles and guides;
+# Products. Every entry is a JSON file under new-live-site-design/_build/content/.
+# Arabic field labels are bilingual (العربية / English). README.md ("Editing content") and
+# CONTRIBUTING.md explain what each part changes on the site.
+#
+# Labels and help text are quoted on purpose: a colon inside an unquoted label is a YAML error.
 
 # Settings is hidden so editors do not change this file from the CMS (only GitHub access really stops it).
 # merge keeps fields the CMS does not show (for example a product's videos) when an entry is saved.
@@ -16,241 +22,881 @@ media:
   extensions: [webp, jpg, jpeg, png]
 
 content:
-  # ─────────────────────────── INSIGHTS ───────────────────────────
-  - name: insights
-    label: Insights
-    type: collection
-    path: new-live-site-design/_build/content/insights
-    filename: { template: '{fields.slug}.json', field: false }
-    view:
-      fields: [slug, order, iso]
-      sort: [order, slug]
-    fields:
-      - { name: slug, label: Slug (URL id: lowercase-with-hyphens; page = insight-<slug>.html), type: string, required: true,
-          pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$', message: 'Lowercase letters, digits and single hyphens only' } }
-      - { name: order, label: Order (lower shows first on the hub), type: number, default: 99 }
-      - { name: img, label: Card / hero image (WebP), type: image }
-      - { name: iso, label: Date for search engines (ISO, e.g. 2026-09-16), type: date }
-      - name: en
-        label: English
-        type: object
+  # ═══════════════════════════ HOME, ABOUT AND CAREERS ═══════════════════════════
+  # These fill marked places in the hand-kept home and About pages (build_core.py) and the
+  # generated careers page. The page layout itself stays as it is.
+  - name: company
+    label: "Home, About and Careers"
+    type: group
+    items:
+      # ─────────── HOME PAGE ───────────
+      - name: home
+        label: "Home page"
+        type: file
+        path: new-live-site-design/_build/content/site/home.json
         fields:
-          - { name: title, label: Title, type: string, required: true }
-          - { name: date, label: Date shown to readers (e.g. 16 September 2026), type: string }
-          - { name: team, label: Byline (e.g. Systems team), type: string }
-          - { name: dek, label: Summary / standfirst, type: text }
-          - { name: meta, label: "SEO meta description (100-160 characters, plain punctuation, no em dashes)", type: text }
-          - name: blocks
-            label: Body
+          - name: slides
+            label: "Slider"
+            description: "The large photos at the top of the home page, in the order shown. The first slide's title is the page's main heading."
             type: object
-            list: true
+            list: { min: 1 }
             fields:
-              - { name: type, label: Type, type: select, options: { values: [p, h2] }, default: p }
-              - { name: text, label: Text, type: text }
-          - name: related
-            label: Related services (internal links)
+              - name: image
+                label: "Photo (WebP, wide, about 1920 x 900)"
+                description: "The two current photos sit in the old site's folder, so they may not preview here. A photo you pick now is saved in assets1/images."
+                type: image
+                required: true
+              - name: en
+                label: "English"
+                type: object
+                fields:
+                  - { name: alt, label: "Photo description for screen readers", type: string }
+                  - { name: kicker, label: "Small line above the title", type: string }
+                  - { name: title, label: "Title", type: string, required: true }
+                  - { name: text, label: "Text", type: text }
+                  - { name: button, label: "Button text (leave empty for no button)", type: string }
+                  - name: link
+                    label: "Button link"
+                    description: "A page of this site such as contact.html or services.html, or a full https:// address."
+                    type: string
+                    pattern:
+                      regex: '^(?:[a-z0-9][a-z0-9-]*\.html(?:[?#][A-Za-z0-9=&._%-]*)?|https://\S+|mailto:\S+|tel:\+?[0-9 ]+)?$'
+                      message: "Use a page such as contact.html, or an address starting with https://"
+              - name: ar
+                label: "العربية / Arabic (needs native review)"
+                type: object
+                fields:
+                  - { name: alt, label: "وصف الصورة / Photo description", type: string }
+                  - { name: kicker, label: "السطر الصغير فوق العنوان / Small line above the title", type: string }
+                  - { name: title, label: "العنوان / Title", type: string }
+                  - { name: text, label: "النص / Text", type: text }
+                  - { name: button, label: "نص الزر / Button text (leave empty for no button)", type: string }
+                  - name: link
+                    label: "رابط الزر / Button link"
+                    description: "Use the Arabic page, for example contact-ar.html."
+                    type: string
+                    pattern:
+                      regex: '^(?:[a-z0-9][a-z0-9-]*\.html(?:[?#][A-Za-z0-9=&._%-]*)?|https://\S+|mailto:\S+|tel:\+?[0-9 ]+)?$'
+                      message: "Use a page such as contact-ar.html, or an address starting with https://"
+          - name: figures
+            label: "Figures (the four counters)"
+            description: "The page has room for exactly four. Use real, current numbers only."
             type: object
-            list: true
+            list: { min: 4, max: 4 }
             fields:
-              - { name: slug, label: Service page slug, type: string,
-                  pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$', message: 'Lowercase letters, digits and single hyphens only' } }
-              - { name: label, label: Link text, type: string }
-          - name: faq
-            label: FAQ (drives the FAQ schema)
+              - name: value
+                label: "Number"
+                type: string
+                required: true
+                pattern:
+                  regex: '^[0-9]+\+?$'
+                  message: "Digits, optionally followed by +, for example 1500+"
+              - { name: label_en, label: "Label (English)", type: string }
+              - { name: label_ar, label: "التسمية / Label (Arabic)", type: string }
+          - name: en
+            label: "English headings and text"
             type: object
-            list: true
             fields:
-              - { name: q, label: Question, type: string }
-              - { name: a, label: Answer, type: text }
-      - name: ar
-        label: العربية / Arabic (first draft, needs native review)
-        type: object
-        fields:
-          - { name: title, label: العنوان / Title, type: string }
-          - { name: date, label: التاريخ / Date (display), type: string }
-          - { name: team, label: الفريق / Byline, type: string }
-          - { name: dek, label: الملخص / Summary, type: text }
-          - { name: meta, label: "وصف محرّكات البحث / SEO meta (100-160 characters)", type: text }
-          - name: blocks
-            label: المحتوى / Body
+              - { name: help_title, label: "Services heading", type: string }
+              - { name: help_accent, label: "Services heading, highlighted words at the end", type: string }
+              - { name: help_text, label: "Services text", type: text }
+              - { name: help_link, label: "Services link text", type: string }
+              - { name: why_kicker, label: "Why-us small line", type: string }
+              - { name: why_title, label: "Why-us heading", type: string }
+              - { name: why_text, label: "Why-us text", type: text }
+              - { name: stories_label, label: "Projects small line", type: string }
+              - { name: stories_title, label: "Projects heading", type: string }
+              - { name: stories_link, label: "Projects link text", type: string }
+              - { name: clients_label, label: "Clients small line", type: string }
+              - { name: clients_title, label: "Clients heading", type: string }
+              - { name: alliances_kicker, label: "Partners small line", type: string }
+              - { name: alliances_title, label: "Partners heading", type: string }
+          - name: ar
+            label: "العربية / Arabic headings and text (needs native review)"
             type: object
-            list: true
             fields:
-              - { name: type, label: النوع / Type, type: select, options: { values: [p, h2] }, default: p }
-              - { name: text, label: النص / Text, type: text }
-          - name: related
-            label: خدمات ذات صلة / Related services
-            type: object
-            list: true
-            fields:
-              - { name: slug, label: مُعرّف صفحة الخدمة / Service slug, type: string,
-                  pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$', message: 'أحرف إنجليزية صغيرة وأرقام وشرطات مفردة فقط / Lowercase letters, digits and single hyphens only' } }
-              - { name: label, label: نص الرابط / Link text, type: string }
-          - name: faq
-            label: الأسئلة الشائعة / FAQ
-            type: object
-            list: true
-            fields:
-              - { name: q, label: السؤال / Question, type: string }
-              - { name: a, label: الجواب / Answer, type: text }
+              - { name: help_title, label: "عنوان الخدمات / Services heading", type: string }
+              - { name: help_accent, label: "الكلمات المميزة / Highlighted words", type: string }
+              - { name: help_text, label: "نص الخدمات / Services text", type: text }
+              - { name: help_link, label: "رابط الخدمات / Services link text", type: string }
+              - { name: why_kicker, label: "سطر لماذا نحن / Why-us small line", type: string }
+              - { name: why_title, label: "عنوان لماذا نحن / Why-us heading", type: string }
+              - { name: why_text, label: "نص لماذا نحن / Why-us text", type: text }
+              - { name: stories_label, label: "سطر المشاريع / Projects small line", type: string }
+              - { name: stories_title, label: "عنوان المشاريع / Projects heading", type: string }
+              - { name: stories_link, label: "رابط المشاريع / Projects link text", type: string }
+              - { name: clients_label, label: "سطر العملاء / Clients small line", type: string }
+              - { name: clients_title, label: "عنوان العملاء / Clients heading", type: string }
+              - { name: alliances_kicker, label: "سطر الشركاء / Partners small line", type: string }
+              - { name: alliances_title, label: "عنوان الشركاء / Partners heading", type: string }
 
-  # ─────────────────────────── PROJECTS (case studies) ───────────────────────────
-  - name: projects
-    label: Projects (case studies)
-    type: collection
-    path: new-live-site-design/_build/content/projects
-    filename: { template: '{fields.slug}.json', field: false }
-    view:
-      fields: [slug, order]
-      sort: [order, slug]
-    fields:
-      - { name: slug, label: Slug (URL id: lowercase-with-hyphens; page = project-<slug>.html), type: string, required: true,
-          pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$', message: 'Lowercase letters, digits and single hyphens only' } }
-      - { name: order, label: Order, type: number, default: 99 }
-      - { name: img, label: Hero image (WebP), type: image }
-      - name: en
-        label: English
-        type: object
+      # ─────────── CLIENT QUOTES ───────────
+      - name: testimonials
+        label: "Client quotes (home page)"
+        type: file
+        path: new-live-site-design/_build/content/site/testimonials.json
         fields:
-          - { name: name, label: Project name, type: string, required: true }
-          - { name: client, label: Client, type: string }
-          - { name: sector, label: Sector, type: string }
-          - { name: city, label: City, type: string }
-          - { name: completed, label: Completed (e.g. 2024), type: string }
-          - { name: date_iso, label: Completed date (ISO, optional), type: string }
-          - { name: scope, label: Scope (one line), type: string }
-          - { name: lede, label: Intro paragraph, type: text }
-          - { name: desc, label: Search description (100 to 160 characters; optional), type: text }
-          - { name: partner, label: Partner (optional), type: string }
-          - name: sections
-            label: Narrative sections
+          - name: items
+            label: "Quotes"
+            description: "Only real quotes from named clients who agreed to be quoted. A quote shows on the home page only when the agreement box is ticked. With no ticked quotes the section is hidden."
             type: object
             list: true
             fields:
-              - { name: h, label: Heading, type: string }
-              - { name: ps, label: Paragraphs, type: text, list: true }
-          - { name: kit, label: Systems delivered (chips), type: string, list: true }
-          - name: gallery
-            label: Photo gallery
+              - name: consent
+                label: "The client agreed to this quote, with their name and role"
+                type: boolean
+                default: false
+              - name: en
+                label: "English"
+                type: object
+                fields:
+                  - { name: quote, label: "Quote", type: text }
+                  - { name: name, label: "Name", type: string }
+                  - { name: role, label: "Role and organisation", type: string }
+              - name: ar
+                label: "العربية / Arabic (needs native review)"
+                type: object
+                fields:
+                  - { name: quote, label: "الاقتباس / Quote", type: text }
+                  - { name: name, label: "الاسم / Name", type: string }
+                  - { name: role, label: "المنصب والجهة / Role and organisation", type: string }
+          - name: en
+            label: "English section heading"
             type: object
-            list: true
             fields:
-              - { name: img, label: Photo (WebP), type: image }
-              - { name: cap, label: Caption, type: string }
-      - name: ar
-        label: العربية / Arabic (first draft, needs native review)
-        type: object
-        fields:
-          - { name: name, label: اسم المشروع / Project name, type: string }
-          - { name: client, label: العميل / Client, type: string }
-          - { name: sector, label: القطاع / Sector, type: string }
-          - { name: city, label: المدينة / City, type: string }
-          - { name: completed, label: سنة الإنجاز / Completed, type: string }
-          - { name: date_iso, label: تاريخ الإنجاز (ISO) / Completed date, type: string }
-          - { name: scope, label: النطاق / Scope, type: string }
-          - { name: lede, label: المقدمة / Intro, type: text }
-          - { name: partner, label: الشريك / Partner (optional), type: string }
-          - name: sections
-            label: أقسام السرد / Narrative sections
+              - { name: label, label: "Small line", type: string }
+              - { name: title, label: "Heading", type: string }
+          - name: ar
+            label: "العربية / Arabic section heading (needs native review)"
             type: object
-            list: true
             fields:
-              - { name: h, label: العنوان / Heading, type: string }
-              - { name: ps, label: الفقرات / Paragraphs, type: text, list: true }
-          - { name: kit, label: الأنظمة المُنفّذة / Systems delivered, type: string, list: true }
-          - name: gallery
-            label: معرض الصور / Photo gallery
-            type: object
-            list: true
-            fields:
-              - { name: img, label: الصورة / Photo (WebP), type: image }
-              - { name: cap, label: التعليق / Caption, type: string }
+              - { name: label, label: "السطر الصغير / Small line", type: string }
+              - { name: title, label: "العنوان / Heading", type: string }
 
-  # ─────────────────────────── SHOWCASE PROJECTS (card only, no case study) ───────────────────────────
-  - name: showcase
-    label: Showcase projects (no case study)
-    type: collection
-    path: new-live-site-design/_build/content/showcase
-    filename: { template: '{fields.slug}.json', field: false }
-    view:
-      fields: [slug, order]
-      sort: [order, slug]
-    fields:
-      - { name: slug, label: Slug (URL id: lowercase-with-hyphens), type: string, required: true,
-          pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$', message: 'Lowercase letters, digits and single hyphens only' } }
-      - { name: order, label: Order (lower shows first; leave gaps so you can insert between), type: number, default: 99 }
-      - { name: img, label: Card image (WebP), type: image }
-      - name: disc
-        label: Disciplines (drives the projects filter)
-        type: select
-        list: true
-        options:
-          values:
-            - { value: network-infrastructure-services, label: Network Infrastructure }
-            - { value: datacenter-solutions, label: Datacenter Solutions }
-            - { value: surveillance-and-security-solutions, label: Surveillance & Security }
-            - { value: meeting-room-solutions, label: Meeting Room Solutions }
-            - { value: audio-visual-solutions, label: Audio-Visual Solutions }
-            - { value: digital-signage-amp-video-walls, label: Signage & Video Walls }
-            - { value: public-address-and-fire-alarm-system, label: Public Address & Fire Alarm }
-            - { value: iptv-solutions, label: IPTV Solutions }
-            - { value: professional-services, label: Professional Services }
-      - name: en
-        label: English
-        type: object
+      # ─────────── ABOUT US ───────────
+      - name: about
+        label: "About us page"
+        type: file
+        path: new-live-site-design/_build/content/site/about.json
         fields:
-          - { name: sector, label: Sector (e.g. Education), type: string }
-          - { name: city, label: City, type: string }
-          - { name: name, label: Project name, type: string, required: true }
-          - { name: body, label: Card description, type: text }
-          - { name: kit, label: Systems (chips), type: string, list: true }
-          - { name: client, label: Client, type: string }
-          - { name: scope, label: Scope (one line), type: string }
-      - name: ar
-        label: العربية / Arabic (first draft, needs native review)
-        type: object
-        fields:
-          - { name: sector, label: القطاع / Sector, type: string }
-          - { name: city, label: المدينة / City, type: string }
-          - { name: name, label: اسم المشروع / Project name, type: string }
-          - { name: body, label: وصف البطاقة / Card description, type: text }
-          - { name: kit, label: الأنظمة / Systems, type: string, list: true }
-          - { name: client, label: العميل / Client, type: string }
-          - { name: scope, label: النطاق / Scope, type: string }
+          - name: en
+            label: "English"
+            type: object
+            fields:
+              - { name: intro, label: "Introduction under the page title", type: text }
+              - { name: statement_lead, label: "Statement, first words", type: string }
+              - { name: statement, label: "Statement, highlighted part", type: text }
+              - { name: story_title, label: "Story heading", type: string }
+              - name: story
+                label: "Our story"
+                description: "Paragraphs in order. Tick the box on a paragraph to show it as a bold lead line."
+                type: object
+                list: true
+                fields:
+                  - { name: lead, label: "Bold lead line", type: boolean, default: false }
+                  - { name: text, label: "Text", type: text }
+              - { name: steps_title_1, label: "Steps heading, first line", type: string }
+              - { name: steps_title_2, label: "Steps heading, second line", type: string }
+              - name: steps
+                label: "How we work (five steps)"
+                description: "The page has room for exactly five steps."
+                type: object
+                list: { min: 5, max: 5 }
+                fields:
+                  - { name: title, label: "Step title", type: string }
+                  - { name: text, label: "Step text", type: text }
+              - { name: values_title_1, label: "Values heading, first line", type: string }
+              - { name: values_title_2, label: "Values heading, second line", type: string }
+              - name: values
+                label: "Values (six)"
+                description: "The page has room for exactly six values."
+                type: object
+                list: { min: 6, max: 6 }
+                fields:
+                  - { name: title, label: "Value", type: string }
+                  - { name: text, label: "Text", type: text }
+              - { name: alliances_title_1, label: "Partners heading, first line", type: string }
+              - { name: alliances_title_2, label: "Partners heading, second line", type: string }
+          - name: ar
+            label: "العربية / Arabic (needs native review)"
+            type: object
+            fields:
+              - { name: intro, label: "المقدمة / Introduction", type: text }
+              - { name: statement_lead, label: "بداية العبارة / Statement, first words", type: string }
+              - { name: statement, label: "الجزء المميز / Statement, highlighted part", type: text }
+              - { name: story_title, label: "عنوان القصة / Story heading", type: string }
+              - name: story
+                label: "قصتنا / Our story"
+                type: object
+                list: true
+                fields:
+                  - { name: lead, label: "سطر عريض / Bold lead line", type: boolean, default: false }
+                  - { name: text, label: "النص / Text", type: text }
+              - { name: steps_title_1, label: "عنوان الخطوات، السطر الأول / Steps heading, line 1", type: string }
+              - { name: steps_title_2, label: "عنوان الخطوات، السطر الثاني / Steps heading, line 2", type: string }
+              - name: steps
+                label: "كيف نعمل / How we work (five steps)"
+                type: object
+                list: { min: 5, max: 5 }
+                fields:
+                  - { name: title, label: "عنوان الخطوة / Step title", type: string }
+                  - { name: text, label: "النص / Step text", type: text }
+              - { name: values_title_1, label: "عنوان القيم، السطر الأول / Values heading, line 1", type: string }
+              - { name: values_title_2, label: "عنوان القيم، السطر الثاني / Values heading, line 2", type: string }
+              - name: values
+                label: "القيم / Values (six)"
+                type: object
+                list: { min: 6, max: 6 }
+                fields:
+                  - { name: title, label: "القيمة / Value", type: string }
+                  - { name: text, label: "النص / Text", type: text }
+              - { name: alliances_title_1, label: "عنوان الشركاء، السطر الأول / Partners heading, line 1", type: string }
+              - { name: alliances_title_2, label: "عنوان الشركاء، السطر الثاني / Partners heading, line 2", type: string }
 
-  # ─────────────────────────── PRODUCTS ───────────────────────────
+      # ─────────── CAREERS ───────────
+      - name: careers
+        label: "Careers page"
+        type: file
+        path: new-live-site-design/_build/content/site/careers.json
+        fields:
+          - name: email
+            label: "Email address for CVs"
+            type: string
+            required: true
+            pattern:
+              regex: '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
+              message: "A plain email address, for example careers@datacore.com.sa"
+          - name: en
+            label: "English"
+            type: object
+            fields:
+              - { name: title, label: "Browser tab title", type: string }
+              - { name: h1, label: "Page heading", type: string }
+              - { name: intro, label: "Introduction", type: text }
+              - name: sections
+                label: "Sections"
+                type: object
+                list: true
+                fields:
+                  - { name: h, label: "Heading", type: string }
+                  - { name: ps, label: "Paragraphs", type: text, list: true }
+          - name: ar
+            label: "العربية / Arabic (needs native review)"
+            type: object
+            fields:
+              - { name: title, label: "عنوان التبويب / Browser tab title", type: string }
+              - { name: h1, label: "عنوان الصفحة / Page heading", type: string }
+              - { name: intro, label: "المقدمة / Introduction", type: text }
+              - name: sections
+                label: "الأقسام / Sections"
+                type: object
+                list: true
+                fields:
+                  - { name: h, label: "العنوان / Heading", type: string }
+                  - { name: ps, label: "الفقرات / Paragraphs", type: text, list: true }
+
+  # ═══════════════════════════ PROJECTS ═══════════════════════════
+  - name: work
+    label: "Projects"
+    type: group
+    items:
+      # ─────────── PROJECTS (case studies) ───────────
+      - name: projects
+        label: "Case studies"
+        type: collection
+        path: new-live-site-design/_build/content/projects
+        filename: { template: '{fields.slug}.json', field: false }
+        view:
+          fields: [en.name, en.client, order]
+          search: [slug]
+          sort: [order, slug]
+          default: { sort: order, order: asc }
+        fields:
+          - name: slug
+            label: "Slug (the page is project-<slug>.html)"
+            description: "Lowercase letters, digits and single hyphens. Changing it changes the page address."
+            type: string
+            required: true
+            pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$', message: "Lowercase letters, digits and single hyphens only" }
+          - { name: order, label: "Order (lower shows first)", type: number, default: 99 }
+          - { name: img, label: "Hero image (WebP)", type: image }
+          - name: disc
+            label: "Disciplines (drive the projects filter)"
+            type: select
+            list: true
+            options:
+              values:
+                - { value: network-infrastructure-services, label: "Network Infrastructure" }
+                - { value: datacenter-solutions, label: "Datacenter Solutions" }
+                - { value: surveillance-and-security-solutions, label: "Surveillance & Security" }
+                - { value: meeting-room-solutions, label: "Meeting Room Solutions" }
+                - { value: audio-visual-solutions, label: "Audio-Visual Solutions" }
+                - { value: digital-signage-amp-video-walls, label: "Signage & Video Walls" }
+                - { value: public-address-and-fire-alarm-system, label: "Public Address & Fire Alarm" }
+                - { value: iptv-solutions, label: "IPTV Solutions" }
+                - { value: professional-services, label: "Professional Services" }
+          - name: en
+            label: "English"
+            type: object
+            fields:
+              - { name: name, label: "Project name", type: string, required: true }
+              - { name: client, label: "Client", type: string }
+              - { name: sector, label: "Sector", type: string }
+              - { name: city, label: "City", type: string }
+              - { name: completed, label: "Completed (e.g. 2024)", type: string }
+              - { name: date_iso, label: "Completed date (ISO, optional)", type: string }
+              - { name: scope, label: "Scope (one line)", type: string }
+              - { name: lede, label: "Intro paragraph", type: text }
+              - { name: desc, label: "Search description (100 to 160 characters; optional)", type: text }
+              - { name: partner, label: "Partner (optional)", type: string }
+              - name: sections
+                label: "Narrative sections"
+                type: object
+                list: true
+                fields:
+                  - { name: h, label: "Heading", type: string }
+                  - { name: ps, label: "Paragraphs", type: text, list: true }
+              - { name: kit, label: "Systems delivered (chips)", type: string, list: true }
+              - name: gallery
+                label: "Photo gallery"
+                type: object
+                list: true
+                fields:
+                  - { name: img, label: "Photo (WebP)", type: image }
+                  - { name: cap, label: "Caption", type: string }
+          - name: ar
+            label: "العربية / Arabic (first draft, needs native review)"
+            type: object
+            fields:
+              - { name: name, label: "اسم المشروع / Project name", type: string }
+              - { name: client, label: "العميل / Client", type: string }
+              - { name: sector, label: "القطاع / Sector", type: string }
+              - { name: city, label: "المدينة / City", type: string }
+              - { name: completed, label: "سنة الإنجاز / Completed", type: string }
+              - { name: date_iso, label: "تاريخ الإنجاز (ISO) / Completed date", type: string }
+              - { name: scope, label: "النطاق / Scope", type: string }
+              - { name: lede, label: "المقدمة / Intro", type: text }
+              - { name: partner, label: "الشريك / Partner (optional)", type: string }
+              - name: sections
+                label: "أقسام السرد / Narrative sections"
+                type: object
+                list: true
+                fields:
+                  - { name: h, label: "العنوان / Heading", type: string }
+                  - { name: ps, label: "الفقرات / Paragraphs", type: text, list: true }
+              - { name: kit, label: "الأنظمة المُنفّذة / Systems delivered", type: string, list: true }
+              - name: gallery
+                label: "معرض الصور / Photo gallery"
+                type: object
+                list: true
+                fields:
+                  - { name: img, label: "الصورة / Photo (WebP)", type: image }
+                  - { name: cap, label: "التعليق / Caption", type: string }
+
+      # ─────────── SHOWCASE PROJECTS (card only, no case study) ───────────
+      - name: showcase
+        label: "Showcase projects (card only)"
+        type: collection
+        path: new-live-site-design/_build/content/showcase
+        filename: { template: '{fields.slug}.json', field: false }
+        view:
+          fields: [en.name, en.city, order]
+          search: [slug]
+          sort: [order, slug]
+          default: { sort: order, order: asc }
+        fields:
+          - name: slug
+            label: "Slug (lowercase-with-hyphens)"
+            type: string
+            required: true
+            pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$', message: "Lowercase letters, digits and single hyphens only" }
+          - { name: order, label: "Order (lower shows first; leave gaps so you can insert between)", type: number, default: 99 }
+          - { name: img, label: "Card image (WebP)", type: image }
+          - name: disc
+            label: "Disciplines (drive the projects filter)"
+            type: select
+            list: true
+            options:
+              values:
+                - { value: network-infrastructure-services, label: "Network Infrastructure" }
+                - { value: datacenter-solutions, label: "Datacenter Solutions" }
+                - { value: surveillance-and-security-solutions, label: "Surveillance & Security" }
+                - { value: meeting-room-solutions, label: "Meeting Room Solutions" }
+                - { value: audio-visual-solutions, label: "Audio-Visual Solutions" }
+                - { value: digital-signage-amp-video-walls, label: "Signage & Video Walls" }
+                - { value: public-address-and-fire-alarm-system, label: "Public Address & Fire Alarm" }
+                - { value: iptv-solutions, label: "IPTV Solutions" }
+                - { value: professional-services, label: "Professional Services" }
+          - name: en
+            label: "English"
+            type: object
+            fields:
+              - { name: sector, label: "Sector (e.g. Education)", type: string }
+              - { name: city, label: "City", type: string }
+              - { name: name, label: "Project name", type: string, required: true }
+              - { name: body, label: "Card description", type: text }
+              - { name: kit, label: "Systems (chips)", type: string, list: true }
+              - { name: client, label: "Client", type: string }
+              - { name: scope, label: "Scope (one line)", type: string }
+          - name: ar
+            label: "العربية / Arabic (first draft, needs native review)"
+            type: object
+            fields:
+              - { name: sector, label: "القطاع / Sector", type: string }
+              - { name: city, label: "المدينة / City", type: string }
+              - { name: name, label: "اسم المشروع / Project name", type: string }
+              - { name: body, label: "وصف البطاقة / Card description", type: text }
+              - { name: kit, label: "الأنظمة / Systems", type: string, list: true }
+              - { name: client, label: "العميل / Client", type: string }
+              - { name: scope, label: "النطاق / Scope", type: string }
+
+  # ═══════════════════════════ SERVICES ═══════════════════════════
+  - name: offer
+    label: "Services"
+    type: group
+    items:
+      # ─────────── SERVICE PAGES ───────────
+      # The services overview page is hand-kept, so a new service file would not appear on it.
+      # The 38 pages can be edited here; adding or removing one is a change for the developer.
+      - name: services
+        label: "Service pages"
+        type: collection
+        path: new-live-site-design/_build/content/services
+        filename: { template: '{fields.slug}.json', field: false }
+        operations: { create: false, delete: false, rename: false }
+        view:
+          fields: [en.title, group, order]
+          search: [slug]
+          sort: [order, slug]
+          default: { sort: order, order: asc }
+        fields:
+          - name: slug
+            label: "Slug (the page is service-<slug>.html)"
+            description: "Fixed: other pages and search engines link to this address."
+            type: string
+            readonly: true
+          - { name: order, label: "Order (lower shows first within its group)", type: number }
+          - name: group
+            label: "Service group"
+            type: select
+            required: true
+            options:
+              values:
+                - { value: network-infrastructure-services, label: "Network Infrastructure" }
+                - { value: datacenter-solutions, label: "Datacenter Solutions" }
+                - { value: surveillance-and-security-solutions, label: "Surveillance & Security" }
+                - { value: meeting-room-solutions, label: "Meeting Room Solutions" }
+                - { value: audio-visual-solutions, label: "Audio-Visual Solutions" }
+                - { value: digital-signage-amp-video-walls, label: "Signage & Video Walls" }
+                - { value: public-address-and-fire-alarm-system, label: "Public Address & Fire Alarm" }
+                - { value: iptv-solutions, label: "IPTV Solutions" }
+                - { value: professional-services, label: "Professional Services" }
+          - name: photo
+            label: "Project photo (optional, WebP)"
+            description: "A real photo from one of our projects. Leave empty for none."
+            type: image
+          - name: en
+            label: "English"
+            type: object
+            fields:
+              - { name: title, label: "Browser tab title", type: string }
+              - { name: desc, label: "Search description (100 to 160 characters)", type: text }
+              - { name: h1, label: "Page heading", type: string, required: true }
+              - { name: intro, label: "Introduction", type: text }
+              - name: sections
+                label: "Sections"
+                type: object
+                list: true
+                fields:
+                  - { name: h, label: "Heading", type: string }
+                  - { name: ps, label: "Paragraphs", type: text, list: true }
+                  - { name: lis, label: "Bullet points (optional)", type: string, list: true }
+              - { name: photo_caption, label: "Photo caption", type: string }
+          - name: ar
+            label: "العربية / Arabic (first draft, needs native review)"
+            type: object
+            fields:
+              - { name: title, label: "عنوان التبويب / Browser tab title", type: string }
+              - { name: desc, label: "وصف محرّكات البحث / Search description", type: text }
+              - { name: h1, label: "عنوان الصفحة / Page heading", type: string }
+              - { name: intro, label: "المقدمة / Introduction", type: text }
+              - name: sections
+                label: "الأقسام / Sections"
+                type: object
+                list: true
+                fields:
+                  - { name: h, label: "العنوان / Heading", type: string }
+                  - { name: ps, label: "الفقرات / Paragraphs", type: text, list: true }
+                  - { name: lis, label: "النقاط / Bullet points (optional)", type: string, list: true }
+              - { name: photo_caption, label: "تعليق الصورة / Photo caption", type: string }
+
+      # ─────────── SERVICE GROUPS ───────────
+      - name: service-groups
+        label: "Service groups, standards and FAQs"
+        type: file
+        path: new-live-site-design/_build/content/site/service-groups.json
+        fields:
+          - name: groups
+            label: "Groups"
+            description: "The nine groups shown on every service page and in the projects filter. Their order is the filter's order."
+            type: object
+            list: { min: 9, max: 9 }
+            fields:
+              - { name: slug, label: "Group id", type: string, readonly: true }
+              - name: en
+                label: "English"
+                type: object
+                fields:
+                  - { name: name, label: "Full name", type: string }
+                  - { name: short, label: "Short name (projects filter)", type: string }
+                  - { name: standards, label: "Standards we work to", type: string, list: true }
+                  - name: faq
+                    label: "Questions and answers"
+                    type: object
+                    list: true
+                    fields:
+                      - { name: q, label: "Question", type: string }
+                      - { name: a, label: "Answer", type: text }
+              - name: ar
+                label: "العربية / Arabic (needs native review)"
+                type: object
+                fields:
+                  - { name: name, label: "الاسم الكامل / Full name", type: string }
+                  - { name: short, label: "الاسم المختصر / Short name", type: string }
+                  - { name: standards, label: "المعايير / Standards", type: string, list: true }
+                  - name: faq
+                    label: "الأسئلة والأجوبة / Questions and answers"
+                    type: object
+                    list: true
+                    fields:
+                      - { name: q, label: "السؤال / Question", type: string }
+                      - { name: a, label: "الجواب / Answer", type: text }
+              - name: insights
+                label: "Related articles (article slugs)"
+                type: string
+                list: true
+                pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$', message: "An article slug, for example structured-cabling-standards" }
+          - name: method
+            label: "How we deliver (steps on every service page)"
+            type: object
+            fields:
+              - name: en
+                label: "English"
+                type: object
+                fields:
+                  - { name: heading, label: "Heading", type: string }
+                  - name: steps
+                    label: "Steps"
+                    type: object
+                    list: true
+                    fields:
+                      - { name: title, label: "Step", type: string }
+                      - { name: text, label: "Text", type: text }
+              - name: ar
+                label: "العربية / Arabic (needs native review)"
+                type: object
+                fields:
+                  - { name: heading, label: "العنوان / Heading", type: string }
+                  - name: steps
+                    label: "الخطوات / Steps"
+                    type: object
+                    list: true
+                    fields:
+                      - { name: title, label: "الخطوة / Step", type: string }
+                      - { name: text, label: "النص / Text", type: text }
+
+  # ═══════════════════════════ ARTICLES AND GUIDES ═══════════════════════════
+  - name: reading
+    label: "Articles and guides"
+    type: group
+    items:
+      # ─────────── INSIGHTS (blog) ───────────
+      - name: insights
+        label: "Insights (articles)"
+        type: collection
+        path: new-live-site-design/_build/content/insights
+        filename: { template: '{fields.slug}.json', field: false }
+        view:
+          fields: [en.title, iso, order]
+          search: [slug]
+          sort: [order, slug, iso]
+          default: { sort: order, order: asc }
+        fields:
+          - name: slug
+            label: "Slug (the page is insight-<slug>.html)"
+            description: "Lowercase letters, digits and single hyphens. Changing it changes the page address."
+            type: string
+            required: true
+            pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$', message: "Lowercase letters, digits and single hyphens only" }
+          - { name: order, label: "Order (lower shows first on the hub)", type: number, default: 99 }
+          - { name: img, label: "Card and hero image (WebP)", type: image }
+          - { name: iso, label: "Date for search engines (ISO, e.g. 2026-09-16)", type: date }
+          - name: en
+            label: "English"
+            type: object
+            fields:
+              - { name: title, label: "Title", type: string, required: true }
+              - { name: date, label: "Date shown to readers (e.g. 16 September 2026)", type: string }
+              - { name: team, label: "Byline (e.g. Systems team)", type: string }
+              - { name: dek, label: "Summary", type: text }
+              - { name: meta, label: "Search description (100 to 160 characters, plain punctuation, no dashes between clauses)", type: text }
+              - name: blocks
+                label: "Body"
+                type: object
+                list: true
+                fields:
+                  - { name: type, label: "Type (p = paragraph, h2 = heading)", type: select, options: { values: [p, h2] }, default: p }
+                  - { name: text, label: "Text", type: text }
+              - name: related
+                label: "Related services (internal links)"
+                type: object
+                list: true
+                fields:
+                  - name: slug
+                    label: "Service page slug"
+                    type: string
+                    pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*-?$', message: "Lowercase letters, digits and single hyphens only" }
+                  - { name: label, label: "Link text", type: string }
+              - name: faq
+                label: "FAQ (also feeds the FAQ schema)"
+                type: object
+                list: true
+                fields:
+                  - { name: q, label: "Question", type: string }
+                  - { name: a, label: "Answer", type: text }
+          - name: ar
+            label: "العربية / Arabic (first draft, needs native review)"
+            type: object
+            fields:
+              - { name: title, label: "العنوان / Title", type: string }
+              - { name: date, label: "التاريخ / Date (display)", type: string }
+              - { name: team, label: "الفريق / Byline", type: string }
+              - { name: dek, label: "الملخص / Summary", type: text }
+              - { name: meta, label: "وصف محرّكات البحث / Search description (100 to 160 characters)", type: text }
+              - name: blocks
+                label: "المحتوى / Body"
+                type: object
+                list: true
+                fields:
+                  - { name: type, label: "النوع / Type", type: select, options: { values: [p, h2] }, default: p }
+                  - { name: text, label: "النص / Text", type: text }
+              - name: related
+                label: "خدمات ذات صلة / Related services"
+                type: object
+                list: true
+                fields:
+                  - name: slug
+                    label: "مُعرّف صفحة الخدمة / Service slug"
+                    type: string
+                    pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*-?$', message: "أحرف إنجليزية صغيرة وأرقام وشرطات مفردة فقط / Lowercase letters, digits and single hyphens only" }
+                  - { name: label, label: "نص الرابط / Link text", type: string }
+              - name: faq
+                label: "الأسئلة الشائعة / FAQ"
+                type: object
+                list: true
+                fields:
+                  - { name: q, label: "السؤال / Question", type: string }
+                  - { name: a, label: "الجواب / Answer", type: text }
+
+      # ─────────── SOLUTION PAGES ───────────
+      # Five search-led pages linked from the menu. Their addresses are fixed; a new one is a
+      # change for the developer, since its address must not clash with another page.
+      - name: solutions
+        label: "Solution pages"
+        type: collection
+        path: new-live-site-design/_build/content/solutions
+        filename: { template: '{fields.slug}.json', field: false }
+        operations: { create: false, delete: false, rename: false }
+        view:
+          fields: [en.nav, order]
+          sort: [order, slug]
+          default: { sort: order, order: asc }
+        fields:
+          - name: slug
+            label: "Slug (the page is <slug>.html)"
+            description: "Fixed: the menu and search engines link to this address."
+            type: string
+            readonly: true
+          - { name: order, label: "Order in the menu", type: number }
+          - name: en
+            label: "English"
+            type: object
+            fields:
+              - { name: nav, label: "Menu label", type: string, required: true }
+              - { name: title, label: "Browser tab title", type: string }
+              - { name: h1, label: "Page heading", type: string }
+              - { name: dek, label: "Summary under the heading", type: text }
+              - { name: meta, label: "Search description (100 to 160 characters)", type: text }
+              - name: blocks
+                label: "Body"
+                type: object
+                list: true
+                fields:
+                  - { name: type, label: "Type (p = paragraph, h2 = heading)", type: select, options: { values: [p, h2] }, default: p }
+                  - { name: text, label: "Text", type: text }
+              - name: faq
+                label: "Questions and answers"
+                type: object
+                list: true
+                fields:
+                  - { name: q, label: "Question", type: string }
+                  - { name: a, label: "Answer", type: text }
+              - name: related
+                label: "Related service pages"
+                type: object
+                list: true
+                fields:
+                  - name: slug
+                    label: "Service page slug"
+                    type: string
+                    pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*-?$', message: "Lowercase letters, digits and single hyphens only" }
+                  - { name: label, label: "Link text", type: string }
+          - name: ar
+            label: "العربية / Arabic (first draft, needs native review)"
+            type: object
+            fields:
+              - { name: nav, label: "عنوان القائمة / Menu label", type: string }
+              - { name: title, label: "عنوان التبويب / Browser tab title", type: string }
+              - { name: h1, label: "عنوان الصفحة / Page heading", type: string }
+              - { name: dek, label: "الملخص / Summary", type: text }
+              - { name: meta, label: "وصف محرّكات البحث / Search description", type: text }
+              - name: blocks
+                label: "المحتوى / Body"
+                type: object
+                list: true
+                fields:
+                  - { name: type, label: "النوع / Type", type: select, options: { values: [p, h2] }, default: p }
+                  - { name: text, label: "النص / Text", type: text }
+              - name: faq
+                label: "الأسئلة والأجوبة / Questions and answers"
+                type: object
+                list: true
+                fields:
+                  - { name: q, label: "السؤال / Question", type: string }
+                  - { name: a, label: "الجواب / Answer", type: text }
+              - name: related
+                label: "خدمات ذات صلة / Related service pages"
+                type: object
+                list: true
+                fields:
+                  - name: slug
+                    label: "مُعرّف صفحة الخدمة / Service slug"
+                    type: string
+                    pattern: { regex: '^[a-z0-9]+(?:-[a-z0-9]+)*-?$', message: "Lowercase letters, digits and single hyphens only" }
+                  - { name: label, label: "نص الرابط / Link text", type: string }
+
+      # ─────────── FAQ PAGE ───────────
+      - name: faq
+        label: "FAQ page"
+        type: file
+        path: new-live-site-design/_build/content/site/faq.json
+        fields:
+          - name: en
+            label: "English"
+            type: object
+            fields:
+              - { name: title, label: "Browser tab title", type: string }
+              - { name: h1, label: "Page heading", type: string }
+              - { name: lede, label: "Introduction", type: text }
+              - { name: desc, label: "Search description (100 to 160 characters)", type: text }
+              - name: items
+                label: "Questions"
+                type: object
+                list: true
+                fields:
+                  - { name: q, label: "Question", type: string }
+                  - { name: a, label: "Answer", type: text }
+          - name: ar
+            label: "العربية / Arabic (needs native review)"
+            type: object
+            fields:
+              - { name: title, label: "عنوان التبويب / Browser tab title", type: string }
+              - { name: h1, label: "عنوان الصفحة / Page heading", type: string }
+              - { name: lede, label: "المقدمة / Introduction", type: text }
+              - { name: desc, label: "وصف محرّكات البحث / Search description", type: text }
+              - name: items
+                label: "الأسئلة / Questions"
+                type: object
+                list: true
+                fields:
+                  - { name: q, label: "السؤال / Question", type: string }
+                  - { name: a, label: "الجواب / Answer", type: text }
+
+      # ─────────── GLOSSARY ───────────
+      - name: glossary
+        label: "Glossary"
+        type: file
+        path: new-live-site-design/_build/content/site/glossary.json
+        fields:
+          - name: en
+            label: "English"
+            type: object
+            fields:
+              - { name: title, label: "Browser tab title", type: string }
+              - { name: h1, label: "Page heading", type: string }
+              - { name: lede, label: "Introduction", type: text }
+              - name: terms
+                label: "Terms"
+                type: object
+                list: true
+                fields:
+                  - { name: term, label: "Term", type: string }
+                  - { name: definition, label: "Definition", type: text }
+          - name: ar
+            label: "العربية / Arabic (needs native review)"
+            type: object
+            fields:
+              - { name: title, label: "عنوان التبويب / Browser tab title", type: string }
+              - { name: h1, label: "عنوان الصفحة / Page heading", type: string }
+              - { name: lede, label: "المقدمة / Introduction", type: text }
+              - name: terms
+                label: "المصطلحات / Terms"
+                type: object
+                list: true
+                fields:
+                  - { name: term, label: "المصطلح / Term", type: string }
+                  - { name: definition, label: "التعريف / Definition", type: text }
+
+  # ═══════════════════════════ PRODUCTS ═══════════════════════════
+  # About 5,000 files: large lists the folder without opening every file first.
   - name: products
-    label: Products
+    label: "Products"
     type: collection
     path: new-live-site-design/_build/content/products
+    large: true
     filename: { template: '{fields.sku}.json', field: false }
     view:
       fields: [sku, n, b, c]
+      primary: n
+      search: [sku, n, b]
       sort: [order, sku]
     fields:
       # SKUs keep their own punctuation (some have / \ or :), so only what could leave the folder is blocked.
-      - { name: sku, label: SKU / model code, type: string, required: true,
-          pattern: { regex: '^(?![\/\\])(?!.*\.\.)[^\r\n\u2028\u2029]+$', message: 'No line breaks, no .. and no / or \ at the start' } }
-      - { name: order, label: Order, type: number, default: 99 }
-      - { name: n, label: Name, type: string }
-      - { name: model, label: Model code (when the name was built from the description), type: string }
-      - { name: b, label: Brand (leave empty if unknown), type: string }
-      - { name: c, label: Category (as in the inventory export), type: string }
-      - { name: dept, label: Department, type: select, options: { values: [AV, NETWORK] } }
-      - { name: g, label: Icon override (e.g. switch, camera; usually empty), type: string }
-      - { name: avail, label: Availability, type: select, options: { values: [stock, lead] } }
-      - { name: d, label: Description (used by the catalogue search), type: text }
+      - name: sku
+        label: "SKU / model code"
+        type: string
+        required: true
+        pattern: { regex: '^(?![\/\\])(?!.*\.\.)[^\r\n  ]+$', message: "No line breaks, no .. and no / or \\ at the start" }
+      - { name: order, label: "Order", type: number, default: 99 }
+      - { name: n, label: "Name", type: string }
+      - { name: model, label: "Model code (when the name was built from the description)", type: string }
+      - { name: b, label: "Brand (leave empty if unknown)", type: string }
+      - { name: c, label: "Category (as in the inventory export)", type: string }
+      - { name: dept, label: "Department", type: select, options: { values: [AV, NETWORK] } }
+      - { name: g, label: "Icon override (e.g. switch, camera; usually empty)", type: string }
+      - { name: avail, label: "Availability", type: select, options: { values: [stock, lead] } }
+      - { name: d, label: "Description (used by the catalogue search)", type: text }
       - name: specs
-        label: Specifications shown on the card (only checked ones)
+        label: "Specifications shown on the card (only checked ones)"
         type: object
         list: true
         fields:
-          - { name: label, label: Spec, type: string }
-          - { name: value, label: Value, type: string }
-      - { name: src, label: Manufacturer page the specs were checked against, type: string, readonly: true }
-      - { name: checked, label: Date the specs were checked (YYYY-MM-DD), type: string, readonly: true }
-      - { name: acc, label: Supporting products (part numbers), type: string, list: true }
-      - { name: for, label: Main products this one supports (part numbers), type: string, list: true }
+          - { name: label, label: "Spec", type: string }
+          - { name: value, label: "Value", type: string }
+      - { name: src, label: "Manufacturer page the specs were checked against", type: string, readonly: true }
+      - { name: checked, label: "Date the specs were checked (YYYY-MM-DD)", type: string, readonly: true }
+      - { name: acc, label: "Supporting products (part numbers)", type: string, list: true }
+      - { name: for, label: "Main products this one supports (part numbers)", type: string, list: true }
       # Written by the importer and the spec checks, never by hand.
       - { name: spec_src, type: string, hidden: true }
       - { name: src_kind, type: string, hidden: true }

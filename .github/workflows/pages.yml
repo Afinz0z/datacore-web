@@ -35,7 +35,7 @@ jobs:
           extra=$({ find . -mindepth 1 -maxdepth 1 \
             \( -type d -o -type l -o -name '*.py' -o -name '*.pyc' -o -name '*.so' -o -name '*.pyd' \) \
             ! -name content ! -name __pycache__ \
-            ! -name build_extra.py ! -name build_pages.py ! -name build_products.py ! -name build_services.py \
+            ! -name build_core.py ! -name build_extra.py ! -name build_pages.py ! -name build_products.py ! -name build_services.py \
             ! -name check_live.py ! -name check_site.py ! -name export_content.py ! -name import_products.py ! -name make_thumbs.py \
             ! -name product_data.py -print; find . -name '*.pyc' -print; } | sort -u)
           if [ -n "$extra" ]; then
@@ -43,8 +43,9 @@ jobs:
             echo "$extra"
             exit 1
           fi
-      # Regenerate the mirror's data-driven pages from the content JSON in
-      # new-live-site-design/_build/ (pure stdlib — no pip installs needed).
+      # Regenerate the data-driven pages from the content JSON in
+      # new-live-site-design/_build/content/ (standard library only, no pip installs).
+      # build_core.py fills the marked places in the hand-kept home and About pages.
       # A CMS/content edit to that JSON re-runs this and publishes automatically.
       - name: Build the site (Python generators)
         working-directory: new-live-site-design/_build
@@ -52,6 +53,7 @@ jobs:
           python build_pages.py
           python build_products.py
           python build_services.py
+          python build_core.py
           python build_extra.py
       # Stop here if any page links to a file that is not there (pages, images, scripts, stylesheets,
       # sitemap addresses), so a broken build is never published.

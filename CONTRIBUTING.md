@@ -11,7 +11,7 @@ for the architecture, the build and the deploy.
 
    ```bash
    cd new-live-site-design/_build
-   python build_pages.py && python build_products.py && python build_services.py && python build_extra.py
+   python build_pages.py && python build_products.py && python build_services.py && python build_core.py && python build_extra.py
    ```
 
 3. Review the generated HTML diff. It should contain only what you meant to
@@ -39,6 +39,22 @@ for the architecture, the build and the deploy.
 - **Keep the core pages faithful.** `index`, `about-us` and `services` (and their
   Arabic versions) are the client's live-site markup. Enhance them through the
   overlay (`dc-overlay.css` / `dc-overlay.js`) rather than rewriting their bodies.
+- **Editable places in the core pages.** In `index` and `about-us`, an element with
+  `data-cms="name"` takes its text from the field of that name in `content/site/home.json`
+  or `about.json` (dotted for lists, such as `steps.2.title`), and the markup between
+  `<!-- cms:name -->` and `<!-- /cms:name -->` is rebuilt from a list (the slider and its
+  dots, client quotes, the About story). `build_core.py` does both and leaves everything
+  else in the page as it is, so don't edit text inside those places by hand: the next build
+  puts the JSON value back. To make another place editable, add the attribute, the field in
+  both languages of the JSON file, and the field in `.pages.yml`, in the same commit. The
+  first slide carries the page's `<h1>`; the others use `<h2 class="h1 dc-h1">`.
+- **Client quotes** (`content/site/testimonials.json`) appear only when `consent` is `true`:
+  the client has agreed to the quote with their name and role. With none, the section is
+  not shown.
+- **Service and solution pages** can be edited in the CMS but not added, renamed or
+  deleted there. A new service needs its card on the hand-kept `services` pages too, and a
+  new solution page needs an address that no other page uses. Service slugs keep the live
+  site's addresses, one of which ends in a hyphen (`data-centre-migration-services-`).
 
 ## Search basics (every page, both languages)
 
@@ -173,8 +189,9 @@ for the architecture, the build and the deploy.
 ## Exporting content for another CMS
 
 - `_build/export_content.py` writes every article, case study, showcase project, service page, solution page,
-  the FAQ, the glossary and the whole product catalogue, in English and Arabic, as CSV files plus one
-  `content.json`, with a `README.txt` that describes each table and column:
+  the FAQ, the glossary, the home and About text, client quotes, careers, the service groups and the whole
+  product catalogue, in English and Arabic, as CSV files plus one `content.json`, with a `README.txt` that
+  describes each table and column:
 
   ```bash
   cd new-live-site-design/_build
@@ -186,8 +203,10 @@ for the architecture, the build and the deploy.
 - Page bodies come out as plain HTML (`h2`, `p`, `ul`, `li`), lists as separate tables keyed by slug or part
   number, and images as paths under `new-live-site-design/` with a list of every file to copy. Products are
   exported as the site shows them (`build_products.py` loads them), so the export and the site always agree.
-- Text written into the generators themselves (home, about, contact, menus, buttons, the FAQ on each service
-  page) is not content data and is not exported.
+- The files in `content/site/` (home, About, quotes, careers, service groups) come out as one `site_text` table,
+  one row per field. Text written into the generators or the page markup itself (contact, menus, buttons, the
+  services overview page, and the parts of the home and About pages that are not marked as editable) is not
+  content data and is not exported.
 
 ## Checks and visitor reports
 

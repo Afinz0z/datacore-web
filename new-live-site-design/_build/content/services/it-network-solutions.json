@@ -1,0 +1,68 @@
+{
+ "slug": "it-network-solutions",
+ "order": 30,
+ "group": "network-infrastructure-services",
+ "photo": "assets1/images/dc-proj-owis-rack.webp",
+ "en": {
+  "title": "IT Network Solution | Secure & Scalable Infrastructure",
+  "desc": "Datacore provides IT network solutions in Saudi Arabia with secure connectivity, scalable infrastructure, and reliable performance for modern businesses.",
+  "h1": "IT Network Solutions",
+  "intro": "Datacore provides IT Network Solutions in Saudi Arabia, helping organizations build secure, scalable, and high-performance network environments that support clear communication, data transfer, and business continuity.",
+  "sections": [
+   {
+    "h": "Dependable Digital Infrastructure for Uninterrupted Operations",
+    "ps": [
+     "Our network architecture services are designed to deliver a reliable, high-performance backbone designed for your business. With proven technologies and expert implementation, we ensure your systems are secure, scalable, and optimized. From initial design to ongoing support, our end-to-end services provide dependable, long-term connectivity."
+    ],
+    "lis": []
+   },
+   {
+    "h": "Why Modern Businesses Choose Professional Networking",
+    "ps": [
+     "A well-planned approach to IT infrastructure provides a comprehensive way to manage and maintain an organization’s communication environment. It forms the foundation for dependable data flow and system integration across the business.",
+     "These enterprise systems are built to meet both current and future demands. They help reduce downtime and operational costs through proactive monitoring, simplified troubleshooting, and efficient upgrades."
+    ],
+    "lis": []
+   },
+   {
+    "h": "Scalable Performance for Your Business Needs",
+    "ps": [
+     "Reliable connectivity must align with your business objectives . Through advanced technologies and expert deployment, your environment remains resilient and optimized. As your company grows and technology requirements evolve, our scalable network designs allow your systems to expand effortlessly without compromising performance or reliability."
+    ],
+    "lis": []
+   }
+  ],
+  "photo_caption": "Network core: OWIS Riyadh"
+ },
+ "ar": {
+  "title": "شبكات تقنية المعلومات | بنية تحتية آمنة وقابلة للتوسع",
+  "desc": "تقدم داتاكور حلول شبكات تقنية المعلومات في السعودية باتصال آمن وبنية تحتية قابلة للتوسع وأداء موثوق للأعمال الحديثة.",
+  "h1": "شبكات تقنية المعلومات",
+  "intro": "تقدم داتاكور حلول شبكات تقنية المعلومات في السعودية، وتساعد المنشآت على بناء بيئات شبكات آمنة وعالية الأداء وقابلة للتوسع تدعم سلاسة الاتصال ونقل البيانات واستمرارية الأعمال.",
+  "sections": [
+   {
+    "h": "بنية رقمية يُعتمد عليها لعمليات دون انقطاع",
+    "ps": [
+     "صُممت خدمات بنية الشبكات لدينا لتقديم عمود فقري موثوق وعالي الأداء يناسب أعمالكم. وبتقنيات راسخة وتنفيذ احترافي، نضمن أن تكون أنظمتكم آمنة وقابلة للتوسع ومهيأة للأداء الأمثل. ومن التصميم الأولي إلى الدعم المستمر، توفر خدماتنا المتكاملة اتصالاً يُعتمد عليه على المدى الطويل."
+    ],
+    "lis": []
+   },
+   {
+    "h": "لماذا تختار المنشآت الحديثة الشبكات الاحترافية",
+    "ps": [
+     "يوفر التخطيط الجيد للبنية التحتية لتقنية المعلومات طريقة شاملة لإدارة بيئة الاتصالات في المنشأة وصيانتها، وهو الأساس لتدفق سلس للبيانات وتكامل الأنظمة عبر الأعمال.",
+     "وقد بُنيت هذه الأنظمة المؤسسية لتلبية المتطلبات الحالية والمستقبلية معاً، وهي تساعد على خفض زمن التوقف والتكاليف التشغيلية عبر المراقبة الاستباقية وتبسيط تشخيص الأعطال وكفاءة الترقيات."
+    ],
+    "lis": []
+   },
+   {
+    "h": "أداء قابل للتوسع حسب احتياجات أعمالكم",
+    "ps": [
+     "يجب أن يتوافق الاتصال الموثوق مع أهداف أعمالكم. وعبر تقنيات متقدمة وتنفيذ احترافي، تبقى بيئتكم مرنة ومهيأة للأداء الأمثل. ومع نمو شركتكم وتطور المتطلبات التقنية، تتيح تصاميمنا القابلة للتوسع لأنظمتكم أن تتوسع دون المساس بالأداء أو الموثوقية."
+    ],
+    "lis": []
+   }
+  ],
+  "photo_caption": "نواة الشبكة: مدرسة ون وورلد الرياض"
+ }
+}

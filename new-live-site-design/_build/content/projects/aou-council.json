@@ -2,6 +2,10 @@
  "slug": "aou-council",
  "order": 1,
  "img": "assets1/images/dc-proj-aou-council.webp",
+ "disc": [
+  "audio-visual-solutions",
+  "meeting-room-solutions"
+ ],
  "en": {
   "name": "Smart modernisation of the AOU council room",
   "client": "Arab Open University",

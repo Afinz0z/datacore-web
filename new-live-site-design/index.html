@@ -3983,8 +3983,9 @@
   <div id="customCarousel" class="carousel slide position-relative" data-bs-ride="carousel">
 
 
-    <div class="carousel-indicators custom-indicators d-flex">
-      <button type="button" aria-label="carousel-bttn" data-bs-target="#customCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button><button type="button" aria-label="carousel-bttn" data-bs-target="#customCarousel" data-bs-slide-to="1"  aria-label="Slide 2"></button>    </div>
+    <div class="carousel-indicators custom-indicators d-flex"><!-- cms:slide-dots -->
+      <button type="button" data-bs-target="#customCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button><button type="button" data-bs-target="#customCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <!-- /cms:slide-dots --></div>
 
     <div class="carousel-controls align-items-center">
       <button class="carousel-control-prev" type="button" data-bs-target="#customCarousel" data-bs-slide="prev">
@@ -4000,8 +4001,8 @@
     </div>
 
 
-    <div class="carousel-inner">
-                <div class="carousel-item active">
+    <div class="carousel-inner"><!-- cms:slides -->
+          <div class="carousel-item active">
             <img src="imgserver/uploads/attachments/pcm__c2405f90-a6fe-43a1-ae85-53886a45d95b_0.webp" class="d-block w-100" alt="Data centre aisle lined with server racks" fetchpriority="high" decoding="sync">
             <div class="banner"></div>
 
@@ -4015,14 +4016,11 @@
                   <p>We start wherever you are and work with you to understand your needs. Our solution fits your design and is built just for you.</p>
                 </div>
 
-                <!-- ✔ Button visible only if data exists -->
-                                  <a href="contact.html" class="get-btn">
-                    Get in Touch                  </a>
-                
+                <a href="contact.html" class="get-btn">Get in Touch</a>
               </div>
             </div>
           </div>
-                    <div class="carousel-item ">
+          <div class="carousel-item">
             <img src="imgserver/uploads/attachments/pcm__ddc79ac0-36d7-46aa-ac9d-52148440a2db_0.webp" class="d-block w-100" alt="Boardroom with a conference table and a large wall display" loading="lazy" decoding="async">
             <div class="banner"></div>
 
@@ -4030,20 +4028,17 @@
               <div class="carousel-box" data-aos="fade-up">
 
                 <h3>Intelligent Rooms</h3>
-                <h2 class="h1 dc-h1"> Better Meetings</h2>
+                <h2 class="h1 dc-h1">Better Meetings</h2>
 
                 <div class="paragraph-box">
                   <p>Experience effortless collaboration with unified AV, IT, and room automation that streamlines setup, enhances communication, and ensures productive, distraction-free meetings.</p>
                 </div>
 
-                <!-- ✔ Button visible only if data exists -->
-                                  <a href="contact.html" class="get-btn">
-                    GET IN TOUCH                  </a>
-                
+                <a href="contact.html" class="get-btn">GET IN TOUCH</a>
               </div>
             </div>
           </div>
-              </div>
+<!-- /cms:slides --></div>
 
 
   </div>
@@ -4060,14 +4055,14 @@
 
     <div class="heading-container ">
       <div class="heading-text " data-aos="fade-up" data-aos-delay="10">
-        <h2 class="display-5">How we help <span>you succeed</span></span></h2>
+        <h2 data-cms="help" class="display-5">How we help <span>you succeed</span></h2>
       </div>
       <div class="heading-description">
-        <p class="text-muted-2 mt-0" data-aos="fade-up" data-aos-delay="20">
+        <p data-cms="help_text" class="text-muted-2 mt-0" data-aos="fade-up" data-aos-delay="20">
           Harness the power of cutting-edge technology to streamline your operations, discover our services.        </p>
         <img src="assets1/images/Vector 8.webp" class="play-icon" alt=""
           data-aos="fade-up" data-aos-delay="30" loading="lazy">
-        <a href="services.html" class="right-img">Find out our all services</a>
+        <a data-cms="help_link" href="services.html" class="right-img">Find out our all services</a>
 
       </div>
     </div>
@@ -4147,17 +4142,17 @@
     <!-- Heading Row -->
     <div class="row mb-5 fez">
       <div class="col-md-6 p-0 mb-4">
-        <h3 class="section-heading" data-aos="fade-up" data-aos-delay="100">
+        <h3 data-cms="why_kicker" class="section-heading" data-aos="fade-up" data-aos-delay="100">
       
 proven
         </h3>
-        <h2 class="section-sub" data-aos="fade-up" data-aos-delay="200">
+        <h2 data-cms="why_title" class="section-sub" data-aos="fade-up" data-aos-delay="200">
         EXPERTISE
         </h2>
       </div>
        <div class="col-md-1 "></div>
       <div class="col-md-5 p-0 mt-2">
-        <p class="section-paragraph" data-aos="fade-up" data-aos-delay="300">
+        <p data-cms="why_text" class="section-paragraph" data-aos="fade-up" data-aos-delay="300">
       Our clients choose us for our trusted expertise, customized strategies, and consistent delivery of measurable results. Through innovation and a deep understanding of each client’s goals, we craft solutions that create real, lasting impact. Experience how true partnership transforms performance.
         </p>
       </div>
@@ -4166,23 +4161,23 @@ proven
     <div class="stats-row m-p">
       
   <div class="stat-block" data-aos="fade-up" data-aos-delay="400">
-    <h2 class="stat-number" data-target="1500+">1500+</h2>
-    <p class="stat-title">Satisfied Customers </p>
+    <h2 data-cms="figures.0.value" class="stat-number" data-target="1500+">1500+</h2>
+    <p data-cms="figures.0.label" class="stat-title">Satisfied Customers </p>
   </div>
 
   <div class="stat-block" data-aos="fade-up" data-aos-delay="400">
-    <h2 class="stat-number" data-target="150+">150+</h2>
-    <p class="stat-title">Team Members</p>
+    <h2 data-cms="figures.1.value" class="stat-number" data-target="150+">150+</h2>
+    <p data-cms="figures.1.label" class="stat-title">Team Members</p>
   </div>
 
   <div class="stat-block" data-aos="fade-up" data-aos-delay="400">
-    <h2 class="stat-number" data-target="03">03</h2>
-    <p class="stat-title">Countries across the globe</p>
+    <h2 data-cms="figures.2.value" class="stat-number" data-target="03">03</h2>
+    <p data-cms="figures.2.label" class="stat-title">Countries across the globe</p>
   </div>
 
   <div class="stat-block" data-aos="fade-up" data-aos-delay="400">
-    <h2 class="stat-number" data-target="16+">16+</h2>
-    <p class="stat-title">Years of experience</p>
+    <h2 data-cms="figures.3.value" class="stat-number" data-target="16+">16+</h2>
+    <p data-cms="figures.3.label" class="stat-title">Years of experience</p>
   </div>
 
 
@@ -4265,11 +4260,11 @@ proven
         <div class="description-column">
             <p class="description-text"> Discover how our latest projects have helped clients transform challenges into success  boosting efficiency, productivity, and innovation through smart, technology-driven solutions.</p>
             <img loading="lazy" decoding="async" src="assets1/project/Vector 8.webp" alt="Home project images" data-aos="fade-up" data-aos-delay="400" class="play-icon" style="height:11px; width:10px;"  >
-            <a href="projects.html" class="read7">Find out MORE PROJECTS</a>
+            <a data-cms="stories_link" href="projects.html" class="read7">Find out MORE PROJECTS</a>
         </div>
         <div class="heading-column">
-            <p class="section-label">  latest</p>
-            <h2 class="main-heading"> SUCCESS STORIES</h2>
+            <p data-cms="stories_label" class="section-label">  latest</p>
+            <h2 data-cms="stories_title" class="main-heading"> SUCCESS STORIES</h2>
         </div>
     </section>
     <div class="grid project-slider-mobile">
@@ -4355,8 +4350,8 @@ proven
   <div class="alliances-header mxy">
     
   <div class="col-md-6 text-start" data-aos="fade-up" data-aos-delay="300">
-    <h3 class="brand-heading "> trusted</h3>
-    <h2 class="brand-subheading"> alliances</h2>
+    <h3 data-cms="alliances_kicker" class="brand-heading "> trusted</h3>
+    <h2 data-cms="alliances_title" class="brand-subheading"> alliances</h2>
   </div>
 
   <div class="col-md-1"></div>
@@ -4661,7 +4656,8 @@ proven
 
 
 
-<section class="dc-trusted" aria-label="our clients"><div class="heading-column"><p class="section-label">our clients</p><h2 class="main-heading">Trusted across the Kingdom</h2></div><div class="dc-trusted-grid"><span>NEOM</span><span>Qiddiya</span><span>KAFD</span><span>Saudi Central Bank</span><span>SABB</span><span>Riyad Bank</span><span>Bank Al Bilad</span><span>STC</span><span>Mobily</span><span>Zain</span><span>Ma'aden</span><span>Marafiq</span><span>Prince Sattam University</span><span>Arab Open University</span><span>Mawhiba</span><span>MCIT</span><span>National Housing Company</span><span>Almarai</span><span>Landmark</span></div></section>
+<!-- cms:testimonials --><!-- /cms:testimonials -->
+<section class="dc-trusted" aria-label="our clients"><div class="heading-column"><p data-cms="clients_label" class="section-label">our clients</p><h2 data-cms="clients_title" class="main-heading">Trusted across the Kingdom</h2></div><div class="dc-trusted-grid"><span>NEOM</span><span>Qiddiya</span><span>KAFD</span><span>Saudi Central Bank</span><span>SABB</span><span>Riyad Bank</span><span>Bank Al Bilad</span><span>STC</span><span>Mobily</span><span>Zain</span><span>Ma'aden</span><span>Marafiq</span><span>Prince Sattam University</span><span>Arab Open University</span><span>Mawhiba</span><span>MCIT</span><span>National Housing Company</span><span>Almarai</span><span>Landmark</span></div></section>
 
 
 

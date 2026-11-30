@@ -1,0 +1,55 @@
+{
+ "slug": "professional-audio",
+ "order": 250,
+ "group": "audio-visual-solutions",
+ "photo": "assets1/images/dc-proj-owis-mixer.webp",
+ "en": {
+  "h1": "Professional Audio",
+  "intro": "High-fidelity sound solutions for any environment. We design and deploy professional-grade audio systems with precision tuning, ensuring clear speech, powerful music playback, and reliable coverage across auditoriums, meeting rooms, studios, and public spaces.",
+  "sections": [
+   {
+    "h": "About Professional Audio Solutions",
+    "ps": [
+     "Professional audio solutions play a vital role in creating immersive, high-quality sound environments across diverse spaces. By combining precision-engineered speakers, amplifiers, and advanced audio processing, these systems ensure clear speech, impactful music, and uniform sound coverage.",
+     "A well-implemented professional audio system provides an efficient and structured way to manage sound across multiple zones and room types. With intuitive controls, scalable design, and expert tuning, organizations gain better audio clarity, audience engagement, and operational simplicity.",
+     "Professional audio solutions are built to meet both current and evolving acoustic requirements. They are flexible, scalable, and adaptable, allowing facilities to expand, upgrade, or integrate new audio technologies without compromising sound quality or system reliability."
+    ],
+    "lis": []
+   },
+   {
+    "h": "Reliable, High-Performance Professional Audio Solutions",
+    "ps": [
+     "Dependable professional audio systems deliver intelligent, user-friendly, and high-performance sound management. Through advanced acoustic design, precise tuning, and expert implementation, these solutions stay reliable, flexible and well tuned. From system design and installation to ongoing support, end-to-end services ensure consistent audio clarity, coverage, and long-term reliability for any space."
+    ],
+    "lis": []
+   }
+  ],
+  "desc": "Professional audio systems in Saudi Arabia: designed, installed and tuned for clear speech and music in auditoriums, meeting rooms, studios and public spaces.",
+  "photo_caption": "Soundcraft mixer, auditorium: OWIS Riyadh"
+ },
+ "ar": {
+  "title": "الصوتيات الاحترافية في السعودية | داتاكور",
+  "desc": "حلول صوت عالية الدقة لأي بيئة: أنظمة صوت احترافية بمعايرة دقيقة لوضوح تام للكلام وتغطية متجانسة للقاعات والمساحات العامة.",
+  "h1": "الصوتيات الاحترافية",
+  "intro": "حلول صوت عالية الدقة لأي بيئة. نصمم وننفذ أنظمة صوت بمستوى احترافي مع معايرة دقيقة، بما يضمن وضوحاً تاماً للكلام وتشغيلاً قوياً للموسيقى وتغطية متجانسة في القاعات وقاعات الاجتماعات والاستوديوهات والمساحات العامة.",
+  "sections": [
+   {
+    "h": "عن حلول الصوتيات الاحترافية",
+    "ps": [
+     "تؤدي حلول الصوتيات الاحترافية دوراً محورياً في إيجاد بيئات صوتية غامرة عالية الجودة في مختلف المساحات. فبالجمع بين مكبرات ومضخمات مهندَسة بدقة ومعالجة صوتية متقدمة، تضمن هذه الأنظمة وضوحاً تاماً للكلام وموسيقى مؤثرة وتغطية صوتية متجانسة.",
+     "ويوفر النظام المنفذ جيداً طريقة منظمة وفعالة لإدارة الصوت عبر مناطق وأنواع قاعات متعددة. وبأدوات تحكم بديهية وتصميم قابل للتوسع ومعايرة احترافية، تحصل المنشآت على وضوح صوتي أفضل وتفاعل أعلى من الجمهور وبساطة تشغيلية.",
+     "وقد بُنيت هذه الحلول لتلبية المتطلبات الصوتية الحالية والمتطورة، فهي مرنة وقابلة للتوسع والتكيف، بما يتيح للمرافق التوسع والترقية ودمج تقنيات صوتية جديدة دون المساس بجودة الصوت أو موثوقية النظام."
+    ],
+    "lis": []
+   },
+   {
+    "h": "حلول صوتيات احترافية موثوقة وعالية الأداء",
+    "ps": [
+     "تقدم الأنظمة الموثوقة إدارة صوت ذكية وسهلة وعالية الأداء. وبتصميم صوتي متقدم ومعايرة دقيقة وتنفيذ احترافي، تبقى هذه الحلول متينة ومرنة ومهيأة للأداء الأمثل. ومن تصميم النظام وتركيبه إلى الدعم المستمر، تضمن الخدمات المتكاملة وضوحاً وتغطية صوتية ثابتة وموثوقية طويلة الأمد لأي مساحة."
+    ],
+    "lis": []
+   }
+  ],
+  "photo_caption": "مازج صوت المسرح: مدرسة ون وورلد الرياض"
+ }
+}

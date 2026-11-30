@@ -1,0 +1,68 @@
+{
+ "slug": "structured-cabling-solutions",
+ "order": 10,
+ "group": "network-infrastructure-services",
+ "photo": "assets1/images/dc-proj-owis-rack.webp",
+ "en": {
+  "title": "Structured Cabling Solutions in Saudi Arabia | Datacore",
+  "desc": "Datacore provides structured cabling solutions for reliable connectivity, efficient data transfer, and scalable network infrastructure.",
+  "h1": "Structured Cabling Solutions",
+  "intro": "Our structured cabling solutions deliver organized, scalable, and reliable network systems that ensure efficient data transfer, minimal downtime, and reliable connectivity for operations that can grow.",
+  "sections": [
+   {
+    "h": "Why Modern Businesses Choose Our Network Systems",
+    "ps": [
+     "Professional connectivity services are designed to provide a reliable environment designed for your specific needs. These infrastructure designs offer a comprehensive and efficient way to organize and manage your IT environment. They are engineered to support current and future technology requirements, helping reduce downtime and maintenance costs by simplifying troubleshooting and upgrades.",
+     "With a modular approach, you can easily scale your network as your business grows."
+    ],
+    "lis": []
+   },
+   {
+    "h": "Dependable Data Cabling for Reliable Connectivity",
+    "ps": [
+     "Our network designs provide a reliable, high-performance backbone for your business. Using premium materials and expert installation, we ensure your physical infrastructure is well-organized, secure, and optimized for smooth operation. From initial setup to ongoing maintenance, our comprehensive services guarantee long-term technical efficiency."
+    ],
+    "lis": []
+   },
+   {
+    "h": "Reliable, High-Performance Connectivity for Your Business",
+    "ps": [
+     "Our expertly engineered systems ensure a reliable network environment. With premium materials and expert arrangement, we deliver cabling that is secure, organized, and optimized. From installation to support, our team guarantees network efficiency and long-term reliability for your communication channels."
+    ],
+    "lis": []
+   }
+  ],
+  "photo_caption": "Communications rack: OWIS Riyadh"
+ },
+ "ar": {
+  "title": "حلول التمديدات الهيكلية في السعودية | داتاكور",
+  "desc": "توفر داتاكور حلول التمديدات الهيكلية لاتصال موثوق ونقل بيانات فعّال وبنية تحتية للشبكات قابلة للتوسع.",
+  "h1": "التمديدات الهيكلية",
+  "intro": "تقدم حلول التمديدات الهيكلية لدينا أنظمة شبكات منظمة وموثوقة وقابلة للتوسع، تضمن نقلاً فعالاً للبيانات وحداً أدنى من التوقف واتصالاً سلساً لعمليات جاهزة للمستقبل.",
+  "sections": [
+   {
+    "h": "لماذا تختار المنشآت الحديثة أنظمتنا للشبكات",
+    "ps": [
+     "صُممت خدمات الربط الاحترافية لتوفير بيئة موثوقة تناسب احتياجاتكم تحديداً. وتقدم هذه التصاميم للبنية التحتية طريقة شاملة وفعالة لتنظيم بيئة تقنية المعلومات لديكم وإدارتها، وهي مهندَسة لدعم المتطلبات التقنية الحالية والمستقبلية، بما يقلل زمن التوقف وتكاليف الصيانة عبر تبسيط تشخيص الأعطال والترقيات.",
+     "وبفضل النهج المعياري، يمكنكم توسيع شبكتكم بسهولة مع نمو أعمالكم."
+    ],
+    "lis": []
+   },
+   {
+    "h": "تمديدات بيانات يُعتمد عليها لاتصال دون انقطاع",
+    "ps": [
+     "تُصمَّم شبكاتنا لتوفر عموداً فقرياً موثوقاً وعالي الأداء لأعمالكم. وباستخدام خامات ممتازة وتركيب على يد مختصين، نضمن أن تكون بنيتكم التحتية المادية منظمة وآمنة ومهيأة لتشغيل سلس. ومن الإعداد الأولي إلى الصيانة المستمرة، تضمن خدماتنا المتكاملة كفاءة تقنية طويلة الأمد."
+    ],
+    "lis": []
+   },
+   {
+    "h": "اتصال موثوق وعالي الأداء لأعمالكم",
+    "ps": [
+     "تضمن أنظمتنا المهندَسة بإتقان بيئة شبكات يُعتمد عليها. وبخامات ممتازة وتنظيم احترافي، نسلّم تمديدات آمنة ومنظمة ومهيأة للأداء الأمثل. ومن التركيب إلى الدعم، يضمن فريقنا كفاءة الشبكة وموثوقيتها طويلة الأمد لقنوات الاتصال لديكم."
+    ],
+    "lis": []
+   }
+  ],
+  "photo_caption": "خزانة الاتصالات: مدرسة ون وورلد الرياض"
+ }
+}

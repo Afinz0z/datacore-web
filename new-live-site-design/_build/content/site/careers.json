@@ -1,0 +1,57 @@
+{
+ "email": "careers@datacore.com.sa",
+ "en": {
+  "title": "Careers",
+  "h1": "Build low-current systems that run real buildings.",
+  "intro": "We hire engineers and technicians in Saudi Arabia, the UAE and India: people who install to standard, trained by the manufacturers whose systems they deploy.",
+  "sections": [
+   {
+    "h": "Who we look for",
+    "ps": [
+     "Network, audio-visual, security, public-address and datacentre specialists, in both field and design roles.",
+     "Manufacturer certifications matter to us because they matter on site, and we back them with our own training."
+    ]
+   },
+   {
+    "h": "How we work",
+    "ps": [
+     "Everything is delivered in-house: survey, design, installation, commissioning and maintenance. An engineer sees a project through, not just a ticket.",
+     "For clients that need it, we place resident engineers on site, managed by us."
+    ]
+   },
+   {
+    "h": "How to apply",
+    "ps": [
+     "Send a CV and a short note on the disciplines you work in to careers@datacore.com.sa, or reach us through the contact page. We acknowledge every application."
+    ]
+   }
+  ]
+ },
+ "ar": {
+  "title": "الوظائف",
+  "h1": "ابنِ أنظمة التيار الخفيف التي تُشغّل المباني.",
+  "intro": "نوظّف مهندسين وفنيين في السعودية والإمارات والهند: أشخاص يركّبون وفق المعايير، ومدرَّبون لدى الشركات المصنّعة للأنظمة التي ينفّذونها.",
+  "sections": [
+   {
+    "h": "من نبحث عنه",
+    "ps": [
+     "اختصاصيو الشبكات والأنظمة السمعية والبصرية والأمن والنداء الآلي ومراكز البيانات، في أدوار ميدانية وتصميمية.",
+     "الشهادات المعتمدة من المصنّعين تهمّنا لأنها تهمّ في الموقع، وندعمها بتدريبنا الخاص."
+    ]
+   },
+   {
+    "h": "كيف نعمل",
+    "ps": [
+     "كل شيء يُنفَّذ داخلياً: المسح والتصميم والتركيب والتشغيل والصيانة. المهندس يرافق المشروع حتى نهايته.",
+     "وعند الحاجة، نضع مهندسين مقيمين في الموقع بإدارتنا."
+    ]
+   },
+   {
+    "h": "كيف تتقدّم",
+    "ps": [
+     "أرسل سيرتك الذاتية ونبذة عن التخصصات التي تعمل بها إلى careers@datacore.com.sa، أو تواصل عبر صفحة التواصل. نؤكّد استلام كل طلب."
+    ]
+   }
+  ]
+ }
+}

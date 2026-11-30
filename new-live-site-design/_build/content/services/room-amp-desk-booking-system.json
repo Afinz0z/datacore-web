@@ -1,0 +1,53 @@
+{
+ "slug": "room-amp-desk-booking-system",
+ "order": 150,
+ "group": "meeting-room-solutions",
+ "en": {
+  "h1": "Room & Desk Booking System",
+  "intro": "Efficient room and desk booking technology enabling easy reservations, real-time availability tracking, and optimized workspace management for modern hybrid offices.",
+  "sections": [
+   {
+    "h": "About Room & Desk Booking System",
+    "ps": [
+     "A Room & Desk Booking System plays a vital role in optimizing workspace utilization and improving operational efficiency in modern workplaces. Designed to simplify the process of reserving meeting rooms, work desks, and shared spaces, these solutions ensure that employees can easily book resources when and where they are needed, reducing scheduling conflicts and maximizing productivity.",
+     "A well-implemented booking system provides an efficient and structured way to manage reservations, track occupancy, and gain insights into space usage patterns. By integrating software platforms with calendars, mobile apps, and workplace sensors, organizations gain better visibility, real-time control, and automated management of their workspaces.",
+     "Room & desk booking solutions are built to support both current and future workplace requirements. They help organizations reduce administrative workload, simplify scheduling, and make workspace management more flexible, allowing teams to focus on collaboration and core business activities rather than manual booking processes.",
+     "As organizations grow, adopt hybrid work models, or expand office locations, these systems can be easily scaled to cover additional rooms, floors, and sites without compromising reliability, performance, or user experience."
+    ],
+    "lis": []
+   },
+   {
+    "h": "Reliable, High-Performance Room & Desk Booking Solutions",
+    "ps": [
+     "Dependable room and desk booking solutions deliver intelligent, user-friendly, and efficient workspace management designed for business needs. Through advanced scheduling technologies, mobile accessibility, and expert implementation, systems stay reliable, flexible and well tuned. From system design and deployment to ongoing support, end-to-end services ensure smooth operations, better space utilization, and long-term operational efficiency."
+    ],
+    "lis": []
+   }
+  ]
+ },
+ "ar": {
+  "title": "أنظمة حجز القاعات والمكاتب في السعودية | داتاكور",
+  "desc": "تقنيات حجز فعالة للقاعات والمكاتب تتيح حجوزات سهلة وتتبعاً لحظياً للتوفر وإدارة مثلى لمساحات العمل الهجينة.",
+  "h1": "حجز القاعات والمكاتب",
+  "intro": "تقنية حجز فعالة للقاعات والمكاتب تتيح حجوزات سهلة وتتبعاً لحظياً للتوفر وإدارة مُحسَّنة لمساحات العمل في المكاتب الهجينة الحديثة.",
+  "sections": [
+   {
+    "h": "عن أنظمة حجز القاعات والمكاتب",
+    "ps": [
+     "يؤدي نظام حجز القاعات والمكاتب دوراً محورياً في تحسين استغلال مساحات العمل ورفع الكفاءة التشغيلية في بيئات العمل الحديثة. وقد صُمم لتبسيط حجز قاعات الاجتماعات والمكاتب والمساحات المشتركة، بما يضمن للموظفين حجز الموارد بسهولة متى وحيثما احتاجوها، ويقلل تعارض المواعيد ويرفع الإنتاجية.",
+     "ويوفر النظام المنفذ جيداً طريقة منظمة وفعالة لإدارة الحجوزات وتتبع الإشغال واستخلاص رؤى عن أنماط استخدام المساحات. وبتكامل المنصات البرمجية مع التقويمات وتطبيقات الجوال ومستشعرات مكان العمل، تحصل المنشآت على رؤية أفضل وتحكم لحظي وإدارة آلية لمساحاتها.",
+     "وقد بُنيت حلول الحجز لدعم متطلبات مكان العمل الحالية والمستقبلية، فهي تساعد على تقليل الأعباء الإدارية وتبسيط الجدولة وجعل إدارة المساحات أكثر مرونة، ليتفرغ الموظفون للتعاون والأعمال الأساسية بدلاً من إجراءات الحجز اليدوية.",
+     "ومع نمو المنشآت أو تبني نماذج العمل الهجين أو التوسع في مواقع جديدة، يمكن توسيع هذه الأنظمة بسهولة لتغطية قاعات وطوابق ومواقع إضافية دون المساس بالموثوقية أو الأداء أو تجربة المستخدم."
+    ],
+    "lis": []
+   },
+   {
+    "h": "حلول حجز موثوقة وعالية الأداء",
+    "ps": [
+     "تقدم حلول الحجز الموثوقة إدارة ذكية وسهلة وفعالة لمساحات العمل وفق احتياجات الأعمال. وبتقنيات جدولة متقدمة ووصول عبر الجوال وتنفيذ احترافي، تبقى الأنظمة متينة ومرنة ومهيأة للأداء الأمثل. ومن تصميم النظام ونشره إلى الدعم المستمر، تضمن الخدمات المتكاملة تشغيلاً سلساً واستغلالاً أفضل للمساحات وكفاءة تشغيلية طويلة الأمد."
+    ],
+    "lis": []
+   }
+  ]
+ }
+}

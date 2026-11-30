@@ -1,0 +1,526 @@
+{
+ "method": {
+  "en": {
+   "heading": "How we deliver",
+   "steps": [
+    {
+     "title": "Survey",
+     "text": "We start on site: a measured survey of the building, not a pick from a catalogue."
+    },
+    {
+     "title": "Design",
+     "text": "A design justified against your operational requirement and the relevant standard."
+    },
+    {
+     "title": "Install & commission",
+     "text": "Our own engineers install, then commission with documented test results."
+    },
+    {
+     "title": "Maintain",
+     "text": "Response-time-backed cover and scheduled preventive visits after handover."
+    }
+   ]
+  },
+  "ar": {
+   "heading": "كيف ننفّذ",
+   "steps": [
+    {
+     "title": "المسح",
+     "text": "نبدأ من الموقع: مسح ميداني مقاس للمبنى، لا اختيار من كتالوج."
+    },
+    {
+     "title": "التصميم",
+     "text": "تصميم مبرَّر بمتطلبك التشغيلي وبالمعيار ذي الصلة."
+    },
+    {
+     "title": "التركيب والتشغيل",
+     "text": "كوادرنا تتولى التركيب ثم التشغيل بنتائج اختبار موثّقة."
+    },
+    {
+     "title": "الصيانة",
+     "text": "تغطية مدعومة بزمن استجابة وزيارات وقائية مجدولة بعد التسليم."
+    }
+   ]
+  }
+ },
+ "groups": [
+  {
+   "slug": "network-infrastructure-services",
+   "en": {
+    "name": "Network Infrastructure Services",
+    "short": "Network Infrastructure",
+    "standards": [
+     "Cat6A",
+     "OM4",
+     "TIA-568",
+     "ISO/IEC 11801"
+    ],
+    "faq": [
+     {
+      "q": "What cabling standards do you install to?",
+      "a": "We install structured cabling to TIA-568 and ISO/IEC 11801, using Cat6A copper and OM4 fibre, and hand over documented certification test results."
+     },
+     {
+      "q": "Do you cover both copper and fibre?",
+      "a": "Yes: structured cabling, fibre-optic backbones, enterprise Wi-Fi, IT networks, UPS and IP telephony, across Saudi Arabia, the UAE and India."
+     },
+     {
+      "q": "Do you certify the installation?",
+      "a": "Every link is tested and certified against the relevant standard, with the results provided at handover."
+     }
+    ]
+   },
+   "ar": {
+    "name": "البنية التحتية للشبكات",
+    "short": "البنية التحتية للشبكات",
+    "standards": [
+     "Cat6A",
+     "OM4",
+     "TIA-568",
+     "ISO/IEC 11801"
+    ],
+    "faq": [
+     {
+      "q": "ما المعايير التي تُنفّذون بها التمديدات الهيكلية؟",
+      "a": "نُنفّذ التمديدات الهيكلية وفق TIA-568 وISO/IEC 11801، باستخدام نحاس Cat6A وألياف OM4، ونُسلّم نتائج اختبار واعتماد موثّقة."
+     },
+     {
+      "q": "هل تغطّون النحاس والألياف معاً؟",
+      "a": "نعم: تمديدات هيكلية وشبكات ألياف رئيسية وواي فاي للمؤسسات وشبكات تقنية المعلومات وأنظمة UPS والهاتف عبر IP، في السعودية والإمارات والهند."
+     },
+     {
+      "q": "هل تعتمدون التركيب باختبار؟",
+      "a": "يُختبر كل مسار ويُعتمد وفق المعيار ذي الصلة، مع تسليم النتائج عند التسليم."
+     }
+    ]
+   },
+   "insights": [
+    "structured-cabling-standards-explained",
+    "single-mode-vs-multimode-fibre",
+    "wifi-site-survey-guide"
+   ]
+  },
+  {
+   "slug": "datacenter-solutions",
+   "en": {
+    "name": "Datacenter Solutions",
+    "short": "Datacenter Solutions",
+    "standards": [
+     "Containment",
+     "power",
+     "cooling",
+     "DCIM"
+    ],
+    "faq": [
+     {
+      "q": "Do you design and build data centres from scratch?",
+      "a": "Yes: design, implementation, migration and assessment, covering containment, power, precision cooling and DCIM."
+     },
+     {
+      "q": "What Tier level do you build to?",
+      "a": "We prepare Tier III-class data centres, including civil and electrical works, UPS, FM200 suppression, raised floor and cabinets."
+     },
+     {
+      "q": "Can you assess an existing data centre?",
+      "a": "Yes: data-centre assessment and recommendations are available as a standalone service."
+     }
+    ]
+   },
+   "ar": {
+    "name": "حلول مراكز البيانات",
+    "short": "حلول مراكز البيانات",
+    "standards": [
+     "الاحتواء",
+     "الطاقة",
+     "التبريد",
+     "DCIM"
+    ],
+    "faq": [
+     {
+      "q": "هل تصمّمون وتبنون مراكز البيانات من الصفر؟",
+      "a": "نعم: تصميم وتنفيذ ونقل وتقييم، شاملاً الاحتواء والطاقة والتبريد الدقيق وأنظمة DCIM."
+     },
+     {
+      "q": "ما مستوى الفئة (Tier) الذي تبنون له؟",
+      "a": "نجهّز مراكز بيانات من فئة Tier III، شاملة الأعمال المدنية والكهربائية وأنظمة UPS وإطفاء FM200 والأرضية المرتفعة والخزانات."
+     },
+     {
+      "q": "هل يمكنكم تقييم مركز بيانات قائم؟",
+      "a": "نعم: تقييم مراكز البيانات وتقديم التوصيات متاح كخدمة مستقلة."
+     }
+    ]
+   },
+   "insights": [
+    "data-centre-design-essentials",
+    "active-vs-passive-network-infrastructure"
+   ]
+  },
+  {
+   "slug": "surveillance-and-security-solutions",
+   "en": {
+    "name": "Surveillance & Security Solutions",
+    "short": "Surveillance & Security",
+    "standards": [
+     "ONVIF",
+     "integrated with HR and visitor systems"
+    ],
+    "faq": [
+     {
+      "q": "Are your CCTV and access-control systems SIRA-compliant?",
+      "a": "Yes: we design and install to SIRA and Civil Defense requirements in Saudi Arabia."
+     },
+     {
+      "q": "Can security systems integrate with our other building systems?",
+      "a": "Yes: our ONVIF-based CCTV and access control integrate with HR, visitor and related systems."
+     },
+     {
+      "q": "What access-control credentials do you support?",
+      "a": "Card, PIN, biometric (face and fingerprint) and mobile credentials."
+     }
+    ]
+   },
+   "ar": {
+    "name": "حلول المراقبة والأمن",
+    "short": "المراقبة والأمن",
+    "standards": [
+     "ONVIF",
+     "تكامل مع أنظمة الموارد البشرية والزوّار"
+    ],
+    "faq": [
+     {
+      "q": "هل أنظمة الكاميرات والتحكم في الدخول لديكم معتمدة من SIRA؟",
+      "a": "نعم: نصمّم ونركّب وفق متطلبات SIRA والدفاع المدني في السعودية."
+     },
+     {
+      "q": "هل يمكن دمج الأنظمة الأمنية مع أنظمة المبنى الأخرى؟",
+      "a": "نعم: كاميراتنا القائمة على ONVIF والتحكم في الدخول تتكامل مع أنظمة الموارد البشرية والزوّار والأنظمة ذات الصلة."
+     },
+     {
+      "q": "ما وسائل التعريف المدعومة للتحكم في الدخول؟",
+      "a": "البطاقات وأرقام PIN والقياسات الحيوية (الوجه والبصمة) والهاتف المحمول."
+     }
+    ]
+   },
+   "insights": [
+    "designing-cctv-for-coverage",
+    "access-control-credentials-compared",
+    "control-room-soc-noc-design"
+   ]
+  },
+  {
+   "slug": "meeting-room-solutions",
+   "en": {
+    "name": "Meeting Room Solutions",
+    "short": "Meeting Room Solutions",
+    "standards": [
+     "Teams Rooms",
+     "Zoom Rooms",
+     "BYOD"
+    ],
+    "faq": [
+     {
+      "q": "Do you support Microsoft Teams Rooms and Zoom Rooms?",
+      "a": "Yes: meeting and board rooms built for Teams Rooms and Zoom Rooms, with BYOD connectivity."
+     },
+     {
+      "q": "Can you add room and desk booking?",
+      "a": "Yes: room and desk booking systems, plus control-room (SOC/NOC) design."
+     },
+     {
+      "q": "Do you handle acoustics?",
+      "a": "Acoustic treatment is part of our meeting-room and boardroom fit-outs."
+     }
+    ]
+   },
+   "ar": {
+    "name": "حلول قاعات الاجتماعات",
+    "short": "قاعات الاجتماعات",
+    "standards": [
+     "Teams Rooms",
+     "Zoom Rooms",
+     "BYOD"
+    ],
+    "faq": [
+     {
+      "q": "هل تدعمون Microsoft Teams Rooms وZoom Rooms؟",
+      "a": "نعم: قاعات اجتماعات ومجالس مبنية لـ Teams Rooms وZoom Rooms مع اتصال BYOD."
+     },
+     {
+      "q": "هل يمكن إضافة حجز القاعات والمكاتب؟",
+      "a": "نعم: أنظمة حجز القاعات والمكاتب، إضافة إلى تصميم غرف التحكم (SOC/NOC)."
+     },
+     {
+      "q": "هل تتعاملون مع المعالجة الصوتية؟",
+      "a": "المعالجة الصوتية جزء من تجهيز قاعات الاجتماعات والمجالس."
+     }
+    ]
+   },
+   "insights": [
+    "why-av-integration-matters-for-modern-facilities",
+    "hybrid-meeting-room-av",
+    "control-room-soc-noc-design"
+   ]
+  },
+  {
+   "slug": "audio-visual-solutions",
+   "en": {
+    "name": "Audio-Visual Solutions",
+    "short": "Audio-Visual Solutions",
+    "standards": [
+     "AV-over-IP",
+     "Dante",
+     "programmed control"
+    ],
+    "faq": [
+     {
+      "q": "What AV control platforms do you program?",
+      "a": "We design AV-over-IP systems with Dante audio and programmed control for auditoriums, classrooms and boardrooms."
+     },
+     {
+      "q": "Do you cover auditoriums and smart classrooms?",
+      "a": "Yes: auditoriums, smart classrooms, professional audio and simultaneous-interpretation systems, among others."
+     },
+     {
+      "q": "Is the control programming done in-house?",
+      "a": "Yes: design, installation, commissioning and control programming are delivered by our own engineers."
+     }
+    ]
+   },
+   "ar": {
+    "name": "الحلول السمعية والبصرية",
+    "short": "الحلول السمعية والبصرية",
+    "standards": [
+     "AV-over-IP",
+     "Dante",
+     "تحكم مبرمج"
+    ],
+    "faq": [
+     {
+      "q": "ما منصّات التحكم السمعي البصري التي تبرمجونها؟",
+      "a": "نصمّم أنظمة AV-over-IP بصوت Dante وتحكّم مبرمج للمسارح والفصول وقاعات المجالس."
+     },
+     {
+      "q": "هل تغطّون المسارح والفصول الذكية؟",
+      "a": "نعم: مسارح وفصول ذكية وصوت احترافي وأنظمة ترجمة فورية، من بين غيرها."
+     },
+     {
+      "q": "هل تُنفَّذ برمجة التحكم داخلياً؟",
+      "a": "نعم: التصميم والتركيب والتشغيل وبرمجة التحكم يُنفّذها مهندسونا."
+     }
+    ]
+   },
+   "insights": [
+    "audio-visual-solutions-in-saudi-arabia",
+    "hybrid-meeting-room-av",
+    "smart-building-elv-convergence"
+   ]
+  },
+  {
+   "slug": "digital-signage-amp-video-walls",
+   "en": {
+    "name": "Digital Signage & Video Walls",
+    "short": "Signage & Video Walls",
+    "standards": [
+     "Fine-pitch LED",
+     "content management"
+    ],
+    "faq": [
+     {
+      "q": "What LED video walls do you supply?",
+      "a": "Indoor and outdoor fine-pitch LED video walls with content management, plus interactive video walls."
+     },
+     {
+      "q": "How do I choose the right pixel pitch?",
+      "a": "Pixel pitch follows the viewing distance and the room; we size it per site (see our LED pixel-pitch guide)."
+     },
+     {
+      "q": "Do you provide the content-management system?",
+      "a": "Yes: digital signage with a CMS for scheduling and remote management."
+     }
+    ]
+   },
+   "ar": {
+    "name": "اللافتات الرقمية وشاشات العرض",
+    "short": "اللافتات وشاشات العرض",
+    "standards": [
+     "LED دقيقة الخطوة",
+     "إدارة المحتوى"
+    ],
+    "faq": [
+     {
+      "q": "ما شاشات LED الجدارية التي تورّدونها؟",
+      "a": "شاشات LED جدارية داخلية وخارجية دقيقة الخطوة مع إدارة محتوى، إضافة إلى الجدران التفاعلية."
+     },
+     {
+      "q": "كيف أختار خطوة البكسل المناسبة؟",
+      "a": "تتبع خطوة البكسل مسافة المشاهدة والقاعة؛ نحدّدها لكل موقع (انظر دليل خطوة البكسل)."
+     },
+     {
+      "q": "هل تقدّمون نظام إدارة المحتوى؟",
+      "a": "نعم، لافتات رقمية مع نظام إدارة محتوى للجدولة والتحكم عن بُعد."
+     }
+    ]
+   },
+   "insights": [
+    "led-video-wall-pixel-pitch",
+    "digital-signage-that-works"
+   ]
+  },
+  {
+   "slug": "public-address-and-fire-alarm-system",
+   "en": {
+    "name": "Public Address & Fire Alarm",
+    "short": "Public Address & Fire Alarm",
+    "standards": [
+     "EN 54-16",
+     "EN 54-24",
+     "Saudi Building Code"
+    ],
+    "faq": [
+     {
+      "q": "Are your voice-evacuation systems EN 54-certified?",
+      "a": "Yes: PAVA voice evacuation to EN 54-16 and EN 54-24, aligned with the Saudi Building Code (SBC 801)."
+     },
+     {
+      "q": "Are the systems Civil-Defense approved?",
+      "a": "We design fire-alarm and voice-evacuation systems to Civil Defense requirements in Saudi Arabia."
+     },
+     {
+      "q": "Do you cover industrial PAGA?",
+      "a": "Yes: public address and general alarm (PAGA) for industrial sites, plus background-music systems."
+     }
+    ]
+   },
+   "ar": {
+    "name": "النداء الآلي وإنذار الحريق",
+    "short": "النداء وإنذار الحريق",
+    "standards": [
+     "EN 54-16",
+     "EN 54-24",
+     "كود البناء السعودي"
+    ],
+    "faq": [
+     {
+      "q": "هل أنظمة الإخلاء الصوتي لديكم معتمدة وفق EN 54؟",
+      "a": "نعم: إخلاء صوتي PAVA وفق EN 54-16 وEN 54-24، متوافق مع كود البناء السعودي (SBC 801)."
+     },
+     {
+      "q": "هل الأنظمة معتمدة من الدفاع المدني؟",
+      "a": "نصمّم أنظمة إنذار الحريق والإخلاء الصوتي وفق متطلبات الدفاع المدني في السعودية."
+     },
+     {
+      "q": "هل تغطّون النداء والإنذار الصناعي PAGA؟",
+      "a": "نعم: النداء العام والإنذار (PAGA) للمواقع الصناعية، إضافة إلى أنظمة الموسيقى الخلفية."
+     }
+    ]
+   },
+   "insights": [
+    "what-is-a-public-address-system",
+    "voice-evacuation-en54-sbc801"
+   ]
+  },
+  {
+   "slug": "iptv-solutions",
+   "en": {
+    "name": "IPTV Solutions",
+    "short": "IPTV Solutions",
+    "standards": [
+     "Hospitality",
+     "healthcare",
+     "campus distribution"
+    ],
+    "faq": [
+     {
+      "q": "Where are your IPTV systems used?",
+      "a": "Hospitality, healthcare and campus environments, plus MATV and satellite distribution."
+     },
+     {
+      "q": "What is the difference between IPTV and MATV?",
+      "a": "IPTV distributes TV over the IP network and MATV over coax; we supply both and advise on the right fit."
+     },
+     {
+      "q": "Can IPTV integrate with digital signage?",
+      "a": "Yes: IPTV and digital signage can share the same screens and management."
+     }
+    ]
+   },
+   "ar": {
+    "name": "حلول IPTV",
+    "short": "حلول IPTV",
+    "standards": [
+     "الضيافة",
+     "الرعاية الصحية",
+     "التوزيع الجامعي"
+    ],
+    "faq": [
+     {
+      "q": "أين تُستخدم أنظمة IPTV لديكم؟",
+      "a": "في الضيافة والرعاية الصحية والحُرم الجامعية، إضافة إلى توزيع MATV والبث الفضائي."
+     },
+     {
+      "q": "ما الفرق بين IPTV وMATV؟",
+      "a": "يوزّع IPTV القنوات عبر شبكة IP بينما يوزّعها MATV عبر الكابل المحوري؛ نورّد الاثنين وننصح بالأنسب."
+     },
+     {
+      "q": "هل يتكامل IPTV مع اللافتات الرقمية؟",
+      "a": "نعم: يمكن لـ IPTV واللافتات الرقمية مشاركة الشاشات نفسها وإدارتها."
+     }
+    ]
+   },
+   "insights": [
+    "iptv-for-enterprise-hospitality"
+   ]
+  },
+  {
+   "slug": "professional-services",
+   "en": {
+    "name": "Professional Services",
+    "short": "Professional Services",
+    "standards": [
+     "SLA-backed",
+     "on-site resident engineers"
+    ],
+    "faq": [
+     {
+      "q": "Do you offer maintenance contracts?",
+      "a": "Yes: SLA-backed annual maintenance contracts (AMCs) with response-time cover and scheduled preventive visits."
+     },
+     {
+      "q": "Can you place engineers on our site?",
+      "a": "Yes: resident engineers and IT staffing, managed by Datacore."
+     },
+     {
+      "q": "What does an AMC cover?",
+      "a": "Preventive maintenance, priority response, spares management and documentation: scoped to your systems."
+     }
+    ]
+   },
+   "ar": {
+    "name": "الخدمات الاحترافية",
+    "short": "الخدمات الاحترافية",
+    "standards": [
+     "مدعوم باتفاقية مستوى خدمة",
+     "مهندسون مقيمون"
+    ],
+    "faq": [
+     {
+      "q": "هل تقدّمون عقود صيانة؟",
+      "a": "نعم: عقود صيانة سنوية مدعومة باتفاقية مستوى خدمة، بزمن استجابة وزيارات وقائية مجدولة."
+     },
+     {
+      "q": "هل يمكنكم توفير مهندسين في موقعنا؟",
+      "a": "نعم: مهندسون مقيمون وتوفير كوادر تقنية، بإدارة داتاكور."
+     },
+     {
+      "q": "ماذا يشمل عقد الصيانة السنوي؟",
+      "a": "الصيانة الوقائية والاستجابة ذات الأولوية وإدارة قطع الغيار والتوثيق: محدّدة حسب أنظمتك."
+     }
+    ]
+   },
+   "insights": [
+    "why-annual-maintenance-contracts-matter",
+    "choosing-an-elv-contractor-saudi-arabia"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "slug": "control-system",
+ "order": 220,
+ "group": "audio-visual-solutions",
+ "en": {
+  "h1": "Control System",
+  "intro": "Advanced control systems enabling centralized automation, reliable device integration, and efficient management of AV, lighting, climate, and security functions.",
+  "sections": [
+   {
+    "h": "About Control System Solutions",
+    "ps": [
+     "Control system solutions play a vital role in creating efficient, connected, and fully automated environments. By integrating audiovisual, lighting, climate, and security systems into a centralized platform, these solutions simplify operations, reduce manual effort, and enhance overall control.",
+     "A well-implemented control system provides a structured and intuitive way to manage multiple building and AV systems simultaneously. With real-time monitoring, intelligent automation, and reliable device integration, organizations gain better visibility, operational efficiency, and simplified system management.",
+     "Control systems are designed to support both current and future requirements. They scale easily to accommodate expanding facilities, additional devices, or evolving technologies without compromising reliability, performance, or user experience."
+    ],
+    "lis": []
+   },
+   {
+    "h": "Reliable, High-Performance Control System Solutions",
+    "ps": [
+     "Dependable control systems deliver intelligent, user-friendly, and efficient management designed for organizational needs. Through advanced automation, centralized integration, and expert implementation, these solutions stay reliable, flexible and well tuned. From system design and deployment to ongoing support, end-to-end services ensure simpler operations, enhanced control, and long-term operational excellence."
+    ],
+    "lis": []
+   }
+  ]
+ },
+ "ar": {
+  "title": "أنظمة التحكم في السعودية | داتاكور",
+  "desc": "أنظمة تحكم متقدمة تتيح أتمتة مركزية وتكاملاً سلساً للأجهزة وإدارة فعالة لوظائف الصوتيات والإضاءة والتكييف والأمن.",
+  "h1": "أنظمة التحكم",
+  "intro": "أنظمة تحكم متقدمة تتيح أتمتة مركزية وتكاملاً سلساً للأجهزة وإدارة فعالة للوظائف السمعية والبصرية والإضاءة والتكييف والأمن.",
+  "sections": [
+   {
+    "h": "عن حلول أنظمة التحكم",
+    "ps": [
+     "تؤدي حلول أنظمة التحكم دوراً محورياً في إيجاد بيئات فعالة ومتصلة ومؤتمتة بالكامل. فبدمج الأنظمة السمعية والبصرية والإضاءة والتكييف والأمن في منصة مركزية واحدة، تبسّط هذه الحلول التشغيل وتقلل الجهد اليدوي وترفع مستوى التحكم عموماً.",
+     "ويوفر النظام المنفذ جيداً طريقة منظمة وبديهية لإدارة أنظمة متعددة للمبنى والأنظمة السمعية والبصرية في آن واحد. وبالمراقبة اللحظية والأتمتة الذكية والتكامل السلس للأجهزة، تحصل المنشآت على رؤية أفضل وكفاءة تشغيلية وإدارة مبسطة للأنظمة.",
+     "وقد صُممت أنظمة التحكم لدعم المتطلبات الحالية والمستقبلية، فهي تتوسع بسهولة لاستيعاب المرافق المتنامية والأجهزة الإضافية والتقنيات المتطورة دون المساس بالموثوقية أو الأداء أو تجربة المستخدم."
+    ],
+    "lis": []
+   },
+   {
+    "h": "حلول أنظمة تحكم موثوقة وعالية الأداء",
+    "ps": [
+     "تقدم أنظمة التحكم الموثوقة إدارة ذكية وسهلة وفعالة وفق احتياجات المنشأة. وبأتمتة متقدمة وتكامل مركزي وتنفيذ احترافي، تبقى هذه الحلول متينة ومرنة ومهيأة للأداء الأمثل. ومن تصميم النظام ونشره إلى الدعم المستمر، تضمن الخدمات المتكاملة تشغيلاً انسيابياً وتحكماً أعلى وتميزاً تشغيلياً طويل الأمد."
+    ],
+    "lis": []
+   }
+  ]
+ }
+}

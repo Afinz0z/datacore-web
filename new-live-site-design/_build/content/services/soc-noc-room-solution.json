@@ -1,0 +1,38 @@
+{
+ "slug": "soc-noc-room-solution",
+ "order": 160,
+ "group": "meeting-room-solutions",
+ "en": {
+  "h1": "SOC/ NOC Room Solution",
+  "intro": "High-efficiency SOC/NOC room technology enabling proactive threat detection, simpler workflows, and reliable oversight across critical network and security operations.",
+  "sections": [
+   {
+    "h": "About SOC/NOC Room Solution",
+    "ps": [
+     "A well-implemented SOC/NOC room provides an efficient and structured way to track network performance, monitor security events, and gain actionable insights into operational patterns. By integrating advanced dashboards, real-time alerts, collaboration tools, and automated reporting, organizations gain enhanced visibility, centralized control, and optimized management of their IT and security environments.",
+     "SOC/NOC room solutions are built to support both current and future operational requirements. They help organizations reduce manual monitoring, simplify workflows, and improve operational efficiency, allowing teams to focus on strategic initiatives rather than constant troubleshooting.",
+     "As organizations grow, expand IT infrastructure, or manage multiple locations, these solutions can be easily scaled to cover additional networks, devices, and operational domains without compromising reliability, performance, or situational awareness."
+    ],
+    "lis": []
+   }
+  ],
+  "desc": "SOC and NOC room solutions in Saudi Arabia: the room technology behind threat detection and continuous oversight of network and security operations."
+ },
+ "ar": {
+  "title": "حلول غرف العمليات والمراقبة SOC/NOC | داتاكور",
+  "desc": "تقنيات غرف عمليات SOC/NOC عالية الكفاءة تتيح كشفاً استباقياً للتهديدات وانسيابية في العمل وإشرافاً موثوقاً على عمليات الشبكات والأمن الحرجة.",
+  "h1": "غرف العمليات والمراقبة",
+  "intro": "تقنيات غرف SOC/NOC عالية الكفاءة تتيح كشفاً استباقياً للتهديدات وانسيابية في سير العمل وإشرافاً موثوقاً على عمليات الشبكات والأمن الحرجة.",
+  "sections": [
+   {
+    "h": "عن حلول غرف العمليات والمراقبة",
+    "ps": [
+     "توفر غرفة SOC/NOC المنفذة جيداً طريقة منظمة وفعالة لتتبع أداء الشبكة ومراقبة الأحداث الأمنية واستخلاص رؤى قابلة للتنفيذ من الأنماط التشغيلية. وبتكامل لوحات معلومات متقدمة وتنبيهات لحظية وأدوات تعاون وتقارير آلية، تحصل المنشآت على رؤية أعمق وتحكم مركزي وإدارة مُحسَّنة لبيئات تقنية المعلومات والأمن.",
+     "وقد بُنيت هذه الحلول لدعم المتطلبات التشغيلية الحالية والمستقبلية، فهي تقلل المراقبة اليدوية وتبسّط سير العمل وترفع الكفاءة التشغيلية، ليتفرغ الفريق للمبادرات الاستراتيجية بدلاً من المعالجة المستمرة للأعطال.",
+     "ومع نمو المنشآت وتوسع بنيتها التقنية وإدارتها لمواقع متعددة، يمكن توسيع هذه الحلول بسهولة لتغطية شبكات وأجهزة ونطاقات تشغيلية إضافية دون المساس بالموثوقية أو الأداء أو الإدراك الموقفي."
+    ],
+    "lis": []
+   }
+  ]
+ }
+}

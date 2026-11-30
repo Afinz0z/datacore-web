@@ -1,0 +1,53 @@
+{
+ "slug": "smart-class-rooms",
+ "order": 200,
+ "group": "audio-visual-solutions",
+ "photo": "assets1/images/dc-proj-owis-classroom.webp",
+ "en": {
+  "h1": "Smart Class Rooms",
+  "intro": "Smart classroom solutions integrating interactive displays, digital tools, and reliable connectivity to create engaging, collaborative, and learning environments that can grow.",
+  "sections": [
+   {
+    "h": "About Smart Classroom Solutions",
+    "ps": [
+     "Smart classroom solutions create engaging, collaborative, and learning environments that can grow. By integrating interactive displays, digital tools, and reliable connectivity, they help educators deliver engaging lessons and students to actively participate.",
+     "A well-designed system simplifies lesson management, content delivery, and classroom collaboration, improving engagement and operational efficiency. Scalable and flexible, these solutions adapt to evolving educational needs, hybrid learning models, or expanding campuses without compromising performance or reliability."
+    ],
+    "lis": []
+   },
+   {
+    "h": "Reliable, High-Performance Smart Classroom Solutions",
+    "ps": [
+     "Dependable smart classroom solutions deliver intelligent, user-friendly, and efficient educational management designed for institutional needs. Through advanced interactive technologies, reliable connectivity, and expert implementation, systems stay reliable, flexible and well tuned. From planning and deployment to ongoing support, end-to-end services ensure enhanced engagement, improved learning outcomes, and long-term operational excellence."
+    ],
+    "lis": []
+   }
+  ],
+  "desc": "Smart classroom solutions in Saudi Arabia: interactive displays, digital teaching tools and connectivity, designed and installed for collaborative learning.",
+  "photo_caption": "Interactive-panel classroom: OWIS Riyadh"
+ },
+ "ar": {
+  "title": "الفصول الذكية في السعودية | داتاكور",
+  "desc": "حلول فصول ذكية تدمج الشاشات التفاعلية والأدوات الرقمية والاتصال السلس لبيئات تعليمية جذابة وتعاونية وجاهزة للمستقبل.",
+  "h1": "الفصول الذكية",
+  "intro": "حلول فصول ذكية تدمج الشاشات التفاعلية والأدوات الرقمية والاتصال السلس لخلق بيئات تعلّم جذابة وتعاونية وجاهزة للمستقبل.",
+  "sections": [
+   {
+    "h": "عن حلول الفصول الذكية",
+    "ps": [
+     "تخلق حلول الفصول الذكية بيئات تعلّم جذابة وتعاونية وجاهزة للمستقبل. فبتكامل الشاشات التفاعلية والأدوات الرقمية والاتصال السلس، تمكّن المعلمين من تقديم دروس مؤثرة والطلاب من المشاركة الفاعلة.",
+     "ويبسّط النظام المصمم جيداً إدارة الدروس وإيصال المحتوى والتعاون داخل الفصل، بما يرفع التفاعل والكفاءة التشغيلية. وبقابليتها للتوسع ومرونتها، تتكيف هذه الحلول مع الاحتياجات التعليمية المتطورة ونماذج التعلم الهجين وتوسع الحرم الجامعي دون المساس بالأداء أو الموثوقية."
+    ],
+    "lis": []
+   },
+   {
+    "h": "حلول فصول ذكية موثوقة وعالية الأداء",
+    "ps": [
+     "تقدم الحلول الموثوقة إدارة تعليمية ذكية وسهلة وفعالة وفق احتياجات المؤسسة. وبتقنيات تفاعلية متقدمة واتصال سلس وتنفيذ احترافي، تبقى الأنظمة متينة ومرنة ومهيأة للأداء الأمثل. ومن التخطيط والنشر إلى الدعم المستمر، تضمن الخدمات المتكاملة تفاعلاً أعلى ونتائج تعلّم أفضل وتميزاً تشغيلياً طويل الأمد."
+    ],
+    "lis": []
+   }
+  ],
+  "photo_caption": "فصل بشاشة تفاعلية: مدرسة ون وورلد الرياض"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "slug": "grms-solutions-",
+ "order": 130,
+ "group": "surveillance-and-security-solutions",
+ "en": {
+  "title": "GRMS Solutions in Saudi Arabia | Smart Hotel Automation",
+  "desc": "GRMS solutions for hotels in Saudi Arabia with smart room automation, energy management, HVAC, lighting control, and centralized guest room management.",
+  "h1": "GRMS solutions",
+  "intro": "Guest room management systems (GRMS) for hotels in Saudi Arabia: one system runs each room's lighting, air conditioning and curtains, shows hotel staff the status of every room, and lowers energy use through occupancy-based control.",
+  "sections": [
+   {
+    "h": "What a GRMS does",
+    "ps": [
+     "A guest room management system automates and monitors what happens in each guest room: lighting, air conditioning, curtains, and settings that change with occupancy. Guests get a comfortable room set up for them, and the hotel runs more efficiently.",
+     "Run from one place, it lets staff check every room's status, manage energy use and keep comfort the same across the property. Linked to the property management system (PMS) and the building management system (BMS), it gives the hotel one view of its rooms and more control over how they run.",
+     "The system grows with the hotel. Rooms, floors or whole properties can be added later without a drop in performance, and the automation cuts energy use and simplifies room management, which also frees staff time."
+    ],
+    "lis": []
+   },
+   {
+    "h": "What Datacore delivers",
+    "ps": [
+     "Datacore designs, installs and integrates GRMS for hotels, resorts and other hospitality buildings, and supports the system after handover.",
+     "Each system is planned around how the property operates, with central control and room to expand, so the hotel pays less for energy and runs its rooms from one place."
+    ],
+    "lis": []
+   }
+  ]
+ },
+ "ar": {
+  "title": "أنظمة إدارة الغرف GRMS في السعودية | أتمتة فندقية ذكية",
+  "desc": "حلول GRMS للفنادق في السعودية بأتمتة ذكية للغرف وإدارة للطاقة وتحكم في التكييف والإضاءة وإدارة مركزية لغرف الضيوف.",
+  "h1": "أنظمة إدارة الغرف",
+  "intro": "أنظمة إدارة غرف الضيوف (GRMS) للفنادق في السعودية: نظام واحد يدير الإضاءة والتكييف والستائر في كل غرفة، ويعرض لموظفي الفندق حالة الغرف جميعها، ويخفض استهلاك الطاقة بالتحكم حسب الإشغال.",
+  "sections": [
+   {
+    "h": "ما الذي يقدمه نظام إدارة الغرف",
+    "ps": [
+     "يؤتمت نظام إدارة غرف الضيوف ما يجري داخل كل غرفة ويراقبه: الإضاءة والتكييف والستائر والإعدادات التي تتغير حسب الإشغال. فيحصل الضيف على غرفة مريحة مهيأة له، ويعمل الفندق بكفاءة أعلى.",
+     "وعند تشغيله من مكان واحد، يتيح للموظفين متابعة حالة كل غرفة وإدارة استهلاك الطاقة والحفاظ على مستوى الراحة نفسه في أنحاء المنشأة. وعند ربطه بنظام إدارة الممتلكات (PMS) ونظام إدارة المبنى (BMS)، يحصل الفندق على صورة واحدة لغرفه وتحكم أكبر في تشغيلها.",
+     "والنظام يكبر مع الفندق: يمكن إضافة غرف أو طوابق أو منشآت كاملة لاحقاً دون تراجع في الأداء، وتخفض الأتمتة استهلاك الطاقة وتبسّط إدارة الغرف، فيتفرغ الموظفون لأعمال أخرى."
+    ],
+    "lis": []
+   },
+   {
+    "h": "ما تقدمه داتاكور",
+    "ps": [
+     "تصمم داتاكور أنظمة GRMS وتركّبها وتدمجها للفنادق والمنتجعات ومنشآت الضيافة الأخرى، وتدعم النظام بعد التسليم.",
+     "ويُخطَّط كل نظام حول طريقة تشغيل المنشأة، مع تحكم مركزي ومجال للتوسع، فتنخفض تكاليف الطاقة وتُدار غرف الفندق من مكان واحد."
+    ],
+    "lis": []
+   }
+  ]
+ }
+}

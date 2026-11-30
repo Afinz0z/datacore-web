@@ -172,10 +172,21 @@ You do not need this section to use the site, but it helps to know:
   • Most pages are generated automatically from a set of small
     "recipe" programs, so the whole site can be rebuilt consistently.
 
-  • Making a change (for example, editing wording, swapping a photo,
-    or adding a product) is done by editing these files and then
-    "publishing" the updated files. This is a job for whoever maintains
-    the site technically.
+  • Most wording and photos can be changed in the content editor,
+    Pages CMS (pagescms.org), by anyone who has been given access to
+    it. It covers the home page slider, figures and
+    headings, the About page, client quotes, the careers page, the
+    service pages and service groups, projects, articles, the solution
+    pages, the FAQ, the glossary and the products. Saving there
+    publishes the change in about two minutes.
+
+  • A client quote shows on the home page only after the box saying
+    the client agreed to it is ticked. Use real quotes from named
+    clients only.
+
+  • Some changes still need your web maintainer: adding or removing a
+    service page or solution page, changing a page's layout, and
+    anything to do with the enquiry forms.
 
   • If you want a change made, the simplest path is to write down
     exactly what you want (which page, what should it say, which photo)

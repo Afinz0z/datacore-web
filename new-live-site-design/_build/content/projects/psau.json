@@ -2,6 +2,11 @@
  "slug": "psau",
  "order": 2,
  "img": "assets1/images/dc-proj-psau.webp",
+ "disc": [
+  "audio-visual-solutions",
+  "digital-signage-amp-video-walls",
+  "meeting-room-solutions"
+ ],
  "en": {
   "name": "Smart classrooms across the PSAU campus",
   "client": "Prince Sattam bin Abdulaziz University",

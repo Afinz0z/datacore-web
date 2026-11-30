@@ -1,0 +1,96 @@
+{
+ "slides": [
+  {
+   "image": "imgserver/uploads/attachments/pcm__c2405f90-a6fe-43a1-ae85-53886a45d95b_0.webp",
+   "en": {
+    "alt": "Data centre aisle lined with server racks",
+    "kicker": "Bringing Your",
+    "title": "Vision to Life",
+    "text": "We start wherever you are and work with you to understand your needs. Our solution fits your design and is built just for you.",
+    "button": "Get in Touch",
+    "link": "contact.html"
+   },
+   "ar": {
+    "alt": "ممر مركز بيانات تصطف على جانبيه خزائن الخوادم",
+    "kicker": "نُحوّل رؤيتك",
+    "title": "إلى واقعٍ ملموس",
+    "text": "نبدأ من حيث أنت، ونعمل معك لفهم احتياجاتك. يتلاءم حلّنا مع تصميمك، وهو مُصمَّمٌ خصيصًا لأجلك.",
+    "button": "تواصل معنا",
+    "link": "contact-ar.html"
+   }
+  },
+  {
+   "image": "imgserver/uploads/attachments/pcm__ddc79ac0-36d7-46aa-ac9d-52148440a2db_0.webp",
+   "en": {
+    "alt": "Boardroom with a conference table and a large wall display",
+    "kicker": "Intelligent Rooms",
+    "title": "Better Meetings",
+    "text": "Experience effortless collaboration with unified AV, IT, and room automation that streamlines setup, enhances communication, and ensures productive, distraction-free meetings.",
+    "button": "GET IN TOUCH",
+    "link": "contact.html"
+   },
+   "ar": {
+    "alt": "قاعة اجتماعات بطاولة اجتماعات وشاشة عرض كبيرة على الجدار",
+    "kicker": "غرف ذكية",
+    "title": "اجتماعات أفضل",
+    "text": "تعاونٌ دون عناء بفضل تكامل الأنظمة السمعية والبصرية وتقنية المعلومات وأتمتة الغرف، ما يسهّل تجهيز الاجتماع ويحسّن التواصل ويضمن اجتماعات مثمرة خالية من التشتيت.",
+    "button": "تواصل معنا",
+    "link": "contact-ar.html"
+   }
+  }
+ ],
+ "figures": [
+  {
+   "value": "1500+",
+   "label_en": "Satisfied Customers",
+   "label_ar": "عملاء راضون"
+  },
+  {
+   "value": "150+",
+   "label_en": "Team Members",
+   "label_ar": "أعضاء الفريق"
+  },
+  {
+   "value": "03",
+   "label_en": "Countries across the globe",
+   "label_ar": "دول حول العالم"
+  },
+  {
+   "value": "16+",
+   "label_en": "Years of experience",
+   "label_ar": "سنوات الخبرة"
+  }
+ ],
+ "en": {
+  "help_title": "How we help",
+  "help_accent": "you succeed",
+  "help_text": "Harness the power of cutting-edge technology to streamline your operations, discover our services.",
+  "help_link": "Find out our all services",
+  "why_kicker": "proven",
+  "why_title": "EXPERTISE",
+  "why_text": "Our clients choose us for our trusted expertise, customized strategies, and consistent delivery of measurable results. Through innovation and a deep understanding of each client’s goals, we craft solutions that create real, lasting impact. Experience how true partnership transforms performance.",
+  "stories_link": "Find out MORE PROJECTS",
+  "clients_label": "our clients",
+  "stories_label": "latest",
+  "clients_title": "Trusted across the Kingdom",
+  "stories_title": "SUCCESS STORIES",
+  "alliances_kicker": "trusted",
+  "alliances_title": "alliances"
+ },
+ "ar": {
+  "help_title": "كيف نساعد",
+  "help_accent": "على النجاح",
+  "help_text": "استفد من قوة التكنولوجيا المتقدمة لتبسيط عملياتك واكتشف خدماتنا.",
+  "help_link": "اكتشف جميع خدماتنا",
+  "why_kicker": "",
+  "why_title": "",
+  "why_text": "",
+  "stories_link": "اكتشف المزيد من المشاريع",
+  "clients_label": "عملاؤنا",
+  "stories_label": "الأحدث",
+  "clients_title": "موثوقون في أنحاء المملكة",
+  "stories_title": "قصص نجاح",
+  "alliances_kicker": "تحالفات",
+  "alliances_title": "موثوقة"
+ }
+}

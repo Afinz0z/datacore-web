@@ -1,0 +1,52 @@
+{
+ "slug": "smart-building-solutions",
+ "order": 210,
+ "group": "audio-visual-solutions",
+ "en": {
+  "h1": "Smart Building Solutions",
+  "intro": "Smart building solutions integrating automation, energy management, and intelligent control to create efficient, sustainable, and well-connected modern environments.",
+  "sections": [
+   {
+    "h": "About Smart Building Solutions",
+    "ps": [
+     "Smart building solutions play a vital role in creating efficient, sustainable, and connected modern environments. By integrating automation systems, energy management tools, and intelligent controls, these solutions improve operational efficiency, reduce energy costs, and enhance comfort for occupants.",
+     "A well-designed smart building system provides a structured and centralized way to manage lighting, HVAC, security, and other building systems. With real-time monitoring, predictive analytics, and intuitive controls, organizations gain better visibility, simpler operations, and optimized building performance.",
+     "Smart building solutions are designed to support both current and future requirements. They scale easily for expanding facilities, new technologies, or evolving operational needs, ensuring consistent performance, reliability, and long-term sustainability."
+    ],
+    "lis": []
+   },
+   {
+    "h": "Reliable, High-Performance Smart Building Solutions",
+    "ps": [
+     "Dependable smart building systems deliver intelligent, user-friendly, and efficient management designed for organizational needs. Through advanced automation, energy optimization, and expert implementation, these solutions stay reliable, flexible and well tuned. From design and deployment to ongoing support, end-to-end services ensure enhanced efficiency, sustainability, and operational excellence."
+    ],
+    "lis": []
+   }
+  ],
+  "desc": "Smart building solutions in Saudi Arabia: building automation, energy management and integrated control, designed and installed by Datacore."
+ },
+ "ar": {
+  "title": "حلول المباني الذكية في السعودية | داتاكور",
+  "desc": "حلول المباني الذكية من داتاكور في السعودية: أتمتة وإدارة للطاقة وتحكّم ذكي ضمن نظام واحد، مع التصميم والتكامل والتركيب والدعم في أنحاء المملكة.",
+  "h1": "المباني الذكية",
+  "intro": "حلول مبانٍ ذكية تدمج الأتمتة وإدارة الطاقة والتحكم الذكي لخلق بيئات حديثة فعالة ومستدامة ومتصلة بسلاسة.",
+  "sections": [
+   {
+    "h": "عن حلول المباني الذكية",
+    "ps": [
+     "تؤدي حلول المباني الذكية دوراً محورياً في إيجاد بيئات حديثة فعالة ومستدامة ومتصلة. فبتكامل أنظمة الأتمتة وأدوات إدارة الطاقة وأدوات التحكم الذكية، ترفع هذه الحلول الكفاءة التشغيلية وتخفض تكاليف الطاقة وتعزز راحة شاغلي المبنى.",
+     "ويوفر النظام المصمم جيداً طريقة منظمة ومركزية لإدارة الإضاءة والتكييف والأمن وسائر أنظمة المبنى. وبالمراقبة اللحظية والتحليلات التنبؤية وأدوات التحكم البديهية، تحصل المنشآت على رؤية أفضل وعمليات انسيابية وأداء مبانٍ مُحسَّن.",
+     "وقد صُممت هذه الحلول لدعم المتطلبات الحالية والمستقبلية، فهي تتوسع بسهولة للمرافق المتنامية والتقنيات الجديدة والاحتياجات التشغيلية المتطورة، بما يضمن أداءً وموثوقية واستدامة طويلة الأمد."
+    ],
+    "lis": []
+   },
+   {
+    "h": "حلول مبانٍ ذكية موثوقة وعالية الأداء",
+    "ps": [
+     "تقدم الأنظمة الموثوقة إدارة ذكية وسهلة وفعالة وفق احتياجات المنشأة. وبأتمتة متقدمة وترشيد للطاقة وتنفيذ احترافي، تبقى هذه الحلول متينة ومرنة ومهيأة للأداء الأمثل. ومن التصميم والنشر إلى الدعم المستمر، تضمن الخدمات المتكاملة كفاءة واستدامة وتميزاً تشغيلياً."
+    ],
+    "lis": []
+   }
+  ]
+ }
+}

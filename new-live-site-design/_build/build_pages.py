@@ -49,24 +49,17 @@ FEAT_ICONS = [
   ic('<path d="M12 14l4-4M4 20a8 8 0 1116 0"/><circle cx="12" cy="14" r="1"/>'),
 ]
 
-DISCIPLINES = [  # (services.html?id=, EN, AR) — matches the header dropdown
-  ('network-infrastructure-services','Network Infrastructure','البنية التحتية للشبكات'),
-  ('datacenter-solutions','Datacenter Solutions','حلول مراكز البيانات'),
-  ('surveillance-and-security-solutions','Surveillance & Security','المراقبة والأمن'),
-  ('meeting-room-solutions','Meeting Room Solutions','قاعات الاجتماعات'),
-  ('audio-visual-solutions','Audio-Visual Solutions','الحلول السمعية والبصرية'),
-  ('digital-signage-amp-video-walls','Signage & Video Walls','اللافتات وشاشات العرض'),
-  ('public-address-and-fire-alarm-system','Public Address & Fire Alarm','النداء وإنذار الحريق'),
-  ('iptv-solutions','IPTV Solutions','حلول IPTV'),
-  ('professional-services','Professional Services','الخدمات الاحترافية'),
-]
 BUILD = os.path.dirname(os.path.abspath(__file__))
+# The nine service groups, their FAQs and the "How we deliver" band are one CMS file,
+# content/site/service-groups.json. DISCIPLINES keeps (services.html?id=, EN, AR) with the
+# short names the menus and the projects filter use.
+SERVICE_GROUPS = json.load(open(os.path.join(BUILD, "content", "site", "service-groups.json"), encoding="utf-8"))
+DISCIPLINES = [(g["slug"], g["en"]["short"], g["ar"]["short"]) for g in SERVICE_GROUPS["groups"]]
 # CMS content reaches file names, tags and addresses, so each file is checked as it loads.
 # A bad value stops the build with the file name and the field.
 SLUG_RE = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 IMG_RE = re.compile(r'assets1/images/(?:[A-Za-z0-9_][A-Za-z0-9._-]*/)*[A-Za-z0-9_][A-Za-z0-9._-]*\.(?i:webp|jpe?g|png)')
 DISC_IDS = {d[0] for d in DISCIPLINES}
-SERVICE_SLUGS = set(json.load(open(os.path.join(BUILD, "services-copy.json"), encoding="utf-8"))["services"])
 # page names the generators or the hand-kept core pages already use
 RESERVED = {'index', 'about-us', 'services', 'products', 'projects', 'insights', 'contact', 'faq',
             'glossary', 'careers', 'terms', 'privacy', '404'}
@@ -116,18 +109,44 @@ def _related(f, field, slugs):
         if sl not in SERVICE_SLUGS:
             _bad(f, field, sl, "is not a service page")
 
-# case-study hero/card images (index-aligned with the hub's project list). The
-# showcase cards' images are appended from content/showcase/ once SHOWCASE loads.
-PROJ_IMG = ['dc-proj-owis.webp','dc-proj-aou-council.webp','dc-proj-psau.webp','dc-proj-taqeem.webp','dc-proj-auditorium.webp']
-# disciplines each project actually touches (read off its real kit/scope) — powers the
-# projects filter; slugs match DISCIPLINES / the services-nav dropdown so the two never drift.
-PROJ_DISC = [
-  ['network-infrastructure-services','surveillance-and-security-solutions','audio-visual-solutions','digital-signage-amp-video-walls'],  # OWIS
-  ['audio-visual-solutions','meeting-room-solutions'],                                                                                   # AOU council
-  ['audio-visual-solutions','digital-signage-amp-video-walls','meeting-room-solutions'],                                                 # PSAU
-  ['audio-visual-solutions','meeting-room-solutions'],                                                                                   # TAQEEM
-  ['audio-visual-solutions','digital-signage-amp-video-walls'],                                                                          # auditorium
-]  # showcase projects' disciplines are appended from content/showcase/ (see below)
+for _g in SERVICE_GROUPS["groups"]:
+    _slug(os.path.join(BUILD, "content", "site", "service-groups.json"), "groups.slug", _g.get("slug"))
+
+def _load_services():
+    """Service pages are one file each under content/services/<slug>.json
+    ({slug, order, group, photo, en, ar}), listed in order within their group."""
+    import glob
+    out, seen = [], set()
+    for f in glob.glob(os.path.join(BUILD, "content", "services", "*.json")):
+        e = json.load(open(f, encoding="utf-8"))
+        # Service slugs come from the live site's addresses, and one of them ends in a hyphen
+        # (data-centre-migration-services-). The hand-kept services page links to it, so it stays.
+        slug = e.get("slug")
+        if not isinstance(slug, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*-?', slug) or slug.endswith('-ar'):
+            _bad(f, "slug", slug, "must be lowercase letters, digits and single hyphens")
+        if os.path.splitext(os.path.basename(f))[0] != slug:
+            _bad(f, "slug", slug, "must match the file name")
+        if slug in seen:
+            _bad(f, "slug", slug, "is used by another entry")
+        seen.add(slug)
+        if e.get("group") not in DISC_IDS:
+            _bad(f, "group", e.get("group"), "is not a known service group")
+        _img(f, "photo", e.get("photo", ""))
+        out.append(e)
+    out.sort(key=lambda e: (e.get("order", 9999), e["slug"]))
+    return out
+SERVICES = _load_services()
+SERVICE_SLUGS = {e["slug"] for e in SERVICES}
+
+# The careers page text (content/site/careers.json). The address also goes into a mailto: link.
+CAREERS = json.load(open(os.path.join(BUILD, "content", "site", "careers.json"), encoding="utf-8"))
+if not re.fullmatch(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', str(CAREERS.get("email", ""))):
+    _bad(os.path.join(BUILD, "content", "site", "careers.json"), "email", CAREERS.get("email"),
+         "must be a plain email address")
+
+# The projects hub lists the case studies (content/projects/, in order) and then the showcase
+# cards; PROJ_IMG, PROJ_DISC and CASE_SLUG are index-aligned with that list. _load_cases()
+# fills them from the case-study files and the showcase cards are appended once SHOWCASE loads.
 # "From our sites" gallery — real installation/site photos, (file, en alt, ar alt)
 GAL_IMG = [
   ('dc-proj-controlroom.webp', 'A control room we integrated', 'غرفة تحكم من تنفيذنا'),
@@ -140,20 +159,19 @@ GAL_IMG = [
   ('dc-proj-owis-rack.webp', 'The communications rack at OWIS Riyadh', 'خزانة الاتصالات في مدرسة ون وورلد الرياض'),
   ('dc-proj-owis-building.webp', 'OWIS Riyadh campus building', 'مبنى حرم مدرسة ون وورلد الرياض'),
 ]
-# which hub cards have a dedicated case-study page — index-aligned with the hub's
-# project list. The showcase cards (content/showcase/) have none; their empty slots
-# are appended after SHOWCASE loads (see below).
-CASE_SLUG = ['owis', 'aou-council', 'psau', 'taqeem', 'auditorium']
 def _load_cases():
     """Project case studies are one file each under content/projects/<slug>.json
     ({slug, order, img (full assets1/images/ path), en, ar}). Rebuild the
     {slug: {img, en, ar}} dict build_case() expects."""
     import glob
-    cases = {}
+    cases, rows = {}, []
     for f in glob.glob(os.path.join(BUILD, "content", "projects", "*.json")):
         e = json.load(open(f, encoding="utf-8"))
         slug = _entry(f, e, set(cases))
         _img(f, "img", e.get("img", ""))
+        for di in e.get("disc", []):
+            if di not in DISC_IDS:
+                _bad(f, "disc", di, "is not a known discipline id")
         for lang in ("en", "ar"):
             x = e.get(lang, {})
             for g in x.get("gallery") or []:
@@ -161,11 +179,10 @@ def _load_cases():
             if x.get("date_iso"):
                 _date(f, lang + ".date_iso", x["date_iso"], partial=True)
         cases[slug] = {"img": e.get("img", ""), "en": e.get("en", {}), "ar": e.get("ar", {})}
-    for slug in CASE_SLUG:
-        if slug not in cases:
-            sys.exit(f"content/projects/{slug}.json is missing: the projects hub links a case study with that slug")
-    return cases
-CASES = _load_cases()
+        rows.append((e.get("order", 9999), slug, e.get("img", "")[len("assets1/images/"):], list(e.get("disc", []))))
+    rows.sort(key=lambda r: (r[0], r[1]))
+    return cases, [r[1] for r in rows], [r[2] for r in rows], [r[3] for r in rows]
+CASES, CASE_SLUG, PROJ_IMG, PROJ_DISC = _load_cases()
 def _load_showcase():
     """Card-only 'showcase' projects, the ones with no case-study page, are one
     file each under content/showcase/<slug>.json ({slug, order, img, disc, en, ar}),
@@ -188,8 +205,15 @@ SHOWCASE = _load_showcase()
 PROJ_IMG += [s["img"][len("assets1/images/"):] for s in SHOWCASE]
 PROJ_DISC += [s["disc"] for s in SHOWCASE]
 CASE_SLUG += ["" for _ in SHOWCASE]
-FAQ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "faq.json"), encoding="utf-8"))
-GLOSSARY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "glossary.json"), encoding="utf-8"))
+def _pairs(name, key, a, b):
+    """FAQ and glossary pages: one CMS file each in content/site/, items as {a, b} objects,
+    turned into (a, b) pairs for the page builders."""
+    d = json.load(open(os.path.join(BUILD, "content", "site", name), encoding="utf-8"))
+    for lang in ("en", "ar"):
+        d[lang][key] = [(x.get(a, ""), x.get(b, "")) for x in d[lang].get(key, [])]
+    return d
+FAQ = _pairs("faq.json", "items", "q", "a")
+GLOSSARY = _pairs("glossary.json", "terms", "term", "definition")
 def _load_insights():
     """Insights are one self-contained file each under content/insights/<slug>.json
     ({slug, order, img, iso, en, ar}; blocks/related/faq as lists of objects): the
@@ -221,22 +245,30 @@ def _load_insights():
             "ar": {"posts": [_post(e, "ar") for e in entries]}}
 INSIGHTS = _load_insights()
 def _load_landing():
-    """landing.json: the query-targeted solution pages. Each slug is a page name at the site
-    root, so it may not take the name of another page; EN and AR list the same pages in order."""
-    f = os.path.join(BUILD, "landing.json")
-    L = json.load(open(f, encoding="utf-8"))
-    for lang in ("en", "ar"):
-        seen = set()
-        for p in L[lang]["pages"]:
-            slug = _slug(f, lang + ".slug", p.get("slug"))
-            if slug in seen or slug in RESERVED or slug.startswith(GEN_PREFIX):
-                _bad(f, lang + ".slug", slug, "is already the name of another page")
-            seen.add(slug)
-            _blocks(f, lang + ".blocks", [b[0] for b in p.get("blocks", [])])
-            _related(f, lang + ".related", [r[0] for r in p.get("related", [])])
-    if [p["slug"] for p in L["en"]["pages"]] != [p["slug"] for p in L["ar"]["pages"]]:
-        _bad(f, "ar.pages", [p["slug"] for p in L["ar"]["pages"]], "must list the English pages in the same order")
-    return L
+    """The query-targeted solution pages, one file each under content/solutions/<slug>.json
+    ({slug, order, en, ar}). Each slug is a page name at the site root, so it may not take the
+    name of another page. Rebuilt into the {lang: {pages: [...]}} shape build_landing() uses."""
+    import glob
+    entries, seen = [], set()
+    for f in glob.glob(os.path.join(BUILD, "content", "solutions", "*.json")):
+        e = json.load(open(f, encoding="utf-8"))
+        slug = _entry(f, e, seen)
+        if slug in RESERVED or slug.startswith(GEN_PREFIX):
+            _bad(f, "slug", slug, "is already the name of another page")
+        for lang in ("en", "ar"):
+            x = e.get(lang, {})
+            _blocks(f, lang + ".blocks.type", [b.get("type") for b in x.get("blocks", [])])
+            _related(f, lang + ".related.slug", [r.get("slug") for r in x.get("related", [])])
+        entries.append(e)
+    entries.sort(key=lambda e: (e.get("order", 9999), e["slug"]))
+    def page(e, lang):
+        x = e.get(lang, {})
+        return {"slug": e["slug"], "nav": x.get("nav", ""), "title": x.get("title", ""), "h1": x.get("h1", ""),
+                "dek": x.get("dek", ""), "meta": x.get("meta", ""),
+                "blocks": [[b.get("type", "p"), b.get("text", "")] for b in x.get("blocks", [])],
+                "faq": [[q.get("q", ""), q.get("a", "")] for q in x.get("faq", [])],
+                "related": [[r.get("slug", ""), r.get("label", "")] for r in x.get("related", [])]}
+    return {lang: {"pages": [page(e, lang) for e in entries]} for lang in ("en", "ar")}
 LANDING = _load_landing()
 CASE_UI = {
  'en': {'read': 'Read the case study', 'projects': 'Projects', 'at_glance': 'At a glance',
@@ -922,7 +954,7 @@ def build_case(slug, ar):
     if c.get("date_iso"): schema["datePublished"] = c["date_iso"]
     head = '<script type="application/ld+json">' + ld_json(schema) + '</script>'
     title = c["name"] + (" | داتاكور للحلول" if ar else " | Datacore Solutions")
-    return shell(ar, "projects", title, meta_desc(c.get("desc", c["lede"])), body, extra_head=head, canon="project-" + slug)
+    return shell(ar, "projects", title, meta_desc(c.get("desc") or c["lede"]), body, extra_head=head, canon="project-" + slug)
 
 # ── FAQ ───────────────────────────────────────────────────────────────────
 FAQ_CSS = ('<style>'

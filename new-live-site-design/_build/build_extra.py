@@ -6,7 +6,7 @@ placeholders and it is not legal advice."""
 import os, sys, json
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_pages import shell, hero, cta_band, footer, esc, loc, STR, ROOT, POST_SLUG, POST_ISO
+from build_pages import shell, hero, cta_band, footer, esc, loc, STR, ROOT, POST_SLUG, POST_ISO, CAREERS as _CAREERS, SERVICES, CASE_SLUG, LANDING_KEYS
 
 BASE = "https://www.datacore.com.sa"  # canonical destination domain
 
@@ -150,37 +150,17 @@ def build_404(ar):
           'page_path:location.pathname,page_referrer:r});})();</script>')
     return shell(ar, "", tt, p, body, extra_head='<meta name="robots" content="noindex">', extra_js=nf)
 
-CAREERS = {
- "en": ("Careers", "Build low-current systems that run real buildings.",
-   "We hire engineers and technicians in Saudi Arabia, the UAE and India: people who install to "
-   "standard, trained by the manufacturers whose systems they deploy.",
-   [("Who we look for", ["Network, audio-visual, security, public-address and datacentre specialists, in "
-       "both field and design roles.",
-       "Manufacturer certifications matter to us because they matter on site, and we back them with our own training."]),
-    ("How we work", ["Everything is delivered in-house: survey, design, installation, commissioning and "
-       "maintenance. An engineer sees a project through, not just a ticket.",
-       "For clients that need it, we place resident engineers on site, managed by us."]),
-    ("How to apply", ["Send a CV and a short note on the disciplines you work in to careers@datacore.com.sa, "
-       "or reach us through the contact page. We acknowledge every application."])],
-   "careers@datacore.com.sa"),
- "ar": ("الوظائف", "ابنِ أنظمة التيار الخفيف التي تُشغّل المباني.",
-   "نوظّف مهندسين وفنيين في السعودية والإمارات والهند: أشخاص يركّبون وفق المعايير، ومدرَّبون لدى الشركات "
-   "المصنّعة للأنظمة التي ينفّذونها.",
-   [("من نبحث عنه", ["اختصاصيو الشبكات والأنظمة السمعية والبصرية والأمن والنداء الآلي ومراكز البيانات، في "
-       "أدوار ميدانية وتصميمية.",
-       "الشهادات المعتمدة من المصنّعين تهمّنا لأنها تهمّ في الموقع، وندعمها بتدريبنا الخاص."]),
-    ("كيف نعمل", ["كل شيء يُنفَّذ داخلياً: المسح والتصميم والتركيب والتشغيل والصيانة. المهندس يرافق المشروع حتى نهايته.",
-       "وعند الحاجة، نضع مهندسين مقيمين في الموقع بإدارتنا."]),
-    ("كيف تتقدّم", ["أرسل سيرتك الذاتية ونبذة عن التخصصات التي تعمل بها إلى careers@datacore.com.sa، أو تواصل عبر "
-       "صفحة التواصل. نؤكّد استلام كل طلب."])],
-   "careers@datacore.com.sa"),
-}
+# The careers page text is content/site/careers.json (loaded and checked by build_pages).
+CAREERS = {lang: (_CAREERS[lang]["title"], _CAREERS[lang]["h1"], _CAREERS[lang]["intro"],
+                  [(x.get("h", ""), x.get("ps", [])) for x in _CAREERS[lang].get("sections", [])],
+                  _CAREERS["email"])
+           for lang in ("en", "ar")}
 
 def build_careers(ar):
     lang = "ar" if ar else "en"
     title, h1, intro, sections, email = CAREERS[lang]
     ghost = "JOIN" if not ar else "الوظائف"
-    apply_lbl = "Email careers@datacore.com.sa" if not ar else "راسلنا: careers@datacore.com.sa"
+    apply_lbl = ("Email " + email) if not ar else ("راسلنا: " + email)
     body = hero(ar, ghost, title, h1, intro,
                 f'<div style="margin-top:26px"><a class="dcp-btn" href="mailto:{email}">{esc(apply_lbl)}</a></div>')
     inner = ""
@@ -201,15 +181,14 @@ open(os.path.join(ROOT, "404-ar.html"), "w", encoding="utf-8").write(build_404(T
 print("wrote legal + careers + 404 pages")
 
 # ── SEO / GEO scaffolding ────────────────────────────────────────────────
-SVC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "services-copy.json"),
-                     encoding="utf-8"))["services"]
+SVC = [e["slug"] for e in SERVICES]   # in menu order
 pages = ["index", "about-us", "services", "products", "projects", "insights", "contact", "faq", "glossary", "careers", "terms", "privacy"]
 urls = []
 for p in pages:
     urls += [p + ".html", p + "-ar.html"]
 for slug in SVC:
     urls += ["service-" + slug + ".html", "service-" + slug + "-ar.html"]
-for slug in ["owis", "aou-council", "psau", "taqeem", "auditorium"]:
+for slug in [sl for sl in CASE_SLUG if sl]:   # case studies (showcase cards have no page)
     urls += ["project-" + slug + ".html", "project-" + slug + "-ar.html"]
 # products: a page per category group, then one per product with a photo or checked specs.
 # build_products.py writes (and prunes) them, so the sitemap lists what is there.
@@ -225,9 +204,7 @@ for _slug, _iso in zip(POST_SLUG, POST_ISO):   # checked by build_pages, in hub 
     if _iso:
         _lastmod["insight-" + _slug + ".html"] = _iso
         _lastmod["insight-" + _slug + "-ar.html"] = _iso
-for slug in ["av-solutions-provider-saudi-arabia", "elv-low-current-systems-saudi-arabia",
-             "network-solutions-provider-riyadh", "structured-cabling-company-riyadh",
-             "av-network-integrator-saudi-arabia"]:
+for slug in LANDING_KEYS:   # solution pages
     urls += [slug + ".html", slug + "-ar.html"]
 
 import datetime, re, hashlib, subprocess, shutil, html as _html

@@ -2,6 +2,10 @@
  "slug": "taqeem",
  "order": 3,
  "img": "assets1/images/dc-proj-taqeem.webp",
+ "disc": [
+  "audio-visual-solutions",
+  "meeting-room-solutions"
+ ],
  "en": {
   "name": "Comprehensive AV solution for TAQEEM HQ",
   "client": "TAQEEM: Saudi Authority for Accredited Valuers",

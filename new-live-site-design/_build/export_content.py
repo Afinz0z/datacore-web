@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Export the site's content for another CMS: articles, projects, service pages, solution pages,
-the FAQ, the glossary and the product catalogue, in English and Arabic.
+the FAQ, the glossary, the home and About text, careers, the service groups and the product
+catalogue, in English and Arabic.
 
     python export_content.py OUT_DIR
 
@@ -44,7 +45,7 @@ def img(path):
     """Image path relative to new-live-site-design/ ('' when there is none)."""
     if not path:
         return ""
-    return path if path.startswith("assets1/") else "assets1/images/" + path
+    return path if path.startswith(("assets1/", "imgserver/")) else "assets1/images/" + path
 
 
 def pair(x, a, b):
@@ -81,7 +82,7 @@ def sections_html(sections):
 
 
 T = {k: [] for k in ("articles", "projects", "project_photos", "showcase", "services",
-                     "solution_pages", "site_pages", "faq_items", "related_links", "glossary",
+                     "solution_pages", "site_pages", "site_text", "faq_items", "related_links", "glossary",
                      "categories", "products", "product_specs", "product_videos",
                      "product_links", "images")}
 IMAGES = {}   # path -> list of "table:key" that use it
@@ -157,28 +158,28 @@ def showcase():
 
 
 def services():
-    # The copy was captured from the live site already HTML-escaped; unescape once, as the build does.
-    en = load(os.path.join(BUILD, "services-copy.json"))["services"]
-    ar = load(os.path.join(BUILD, "services-copy-ar.json"))["services"]
-    for i, s in enumerate(en, 1):
-        row = {"slug": s, "order": i}
-        for l, x in (("en", en[s]["en"]), ("ar", ar.get(s, {}))):
-            x = json.loads(html.unescape(json.dumps(x, ensure_ascii=False)))
+    for i, e in enumerate(folder("services"), 1):
+        s = e["slug"]
+        row = {"slug": s, "order": i, "group": e.get("group", ""), "photo": use(img(e.get("photo", "")), "services:" + s)}
+        for l in LANGS:
+            x = e.get(l, {})
             row.update({f"url_{l}": url("service-" + s, l), f"title_{l}": x.get("title", ""),
                         f"meta_description_{l}": x.get("desc", ""), f"h1_{l}": x.get("h1", ""),
-                        f"intro_{l}": x.get("intro", ""), f"body_html_{l}": sections_html(x.get("sections", []))})
+                        f"intro_{l}": x.get("intro", ""), f"photo_caption_{l}": x.get("photo_caption", ""),
+                        f"body_html_{l}": sections_html(x.get("sections", []))})
         T["services"].append(row)
 
 
 def solution_pages():
-    L = load(os.path.join(BUILD, "landing.json"))
-    for i, (pe, pa) in enumerate(zip(L["en"]["pages"], L["ar"]["pages"]), 1):
-        s = pe["slug"]
+    for i, e in enumerate(folder("solutions"), 1):
+        s = e["slug"]
         row = {"slug": s, "order": i}
-        for l, p in (("en", pe), ("ar", pa)):
+        for l in LANGS:
+            p = e.get(l, {})
             row.update({f"url_{l}": url(s, l), f"menu_label_{l}": p.get("nav", ""), f"title_{l}": p.get("title", ""),
                         f"h1_{l}": p.get("h1", ""), f"summary_{l}": p.get("dek", ""),
-                        f"meta_description_{l}": p.get("meta", ""), f"body_html_{l}": blocks_html(p.get("blocks", []))})
+                        f"meta_description_{l}": p.get("meta", ""),
+                        f"body_html_{l}": blocks_html([pair(b, "type", "text") for b in p.get("blocks", [])])})
             faq("solution_page", s, l, p.get("faq", []))
             related("solution_page", s, l, p.get("related", []))
         T["solution_pages"].append(row)
@@ -186,7 +187,7 @@ def solution_pages():
 
 def faq_and_glossary():
     for key, fname, items in (("faq", "faq.json", "items"), ("glossary", "glossary.json", "terms")):
-        d = load(os.path.join(BUILD, fname))
+        d = load(os.path.join(BUILD, "content", "site", fname))
         row = {"page": key}
         for l in LANGS:
             row.update({f"url_{l}": url(key, l), f"title_{l}": d[l].get("title", ""), f"h1_{l}": d[l].get("h1", ""),
@@ -195,9 +196,47 @@ def faq_and_glossary():
                 faq("faq_page", "faq", l, d[l][items])
             else:
                 for i, t in enumerate(d[l][items], 1):
-                    term, definition = pair(t, 0, 1)
+                    term, definition = pair(t, "term", "definition")
                     T["glossary"].append({"lang": l, "position": i, "term": term, "definition": definition})
         T["site_pages"].append(row)
+
+
+def flat(x, pre=""):
+    """{'a': [{'b': 1}]} -> {'a.1.b': 1}: one dotted field name per value, list positions from 1."""
+    if isinstance(x, dict):
+        return {k: v for key, val in x.items() for k, v in flat(val, f"{pre}{key}.").items()}
+    if isinstance(x, list):
+        return {k: v for i, val in enumerate(x, 1) for k, v in flat(val, f"{pre}{i}.").items()}
+    return {pre[:-1]: x}
+
+
+def site_text():
+    """Home, About, client quotes, careers and the service groups (content/site/): one row per
+    field, with the English and Arabic values side by side. An 'en' or 'ar' step in the field name,
+    or an _en / _ar ending, says which language a value is; anything else is in value."""
+    for page, fname in (("home", "home.json"), ("about-us", "about.json"), ("testimonials", "testimonials.json"),
+                        ("careers", "careers.json"), ("service_groups", "service-groups.json")):
+        d = load(os.path.join(BUILD, "content", "site", fname))
+        if page == "testimonials":       # only quotes the client agreed to
+            d["items"] = [q for q in d.get("items", []) if q.get("consent") is True]
+        if page == "home":
+            for i, sl in enumerate(d.get("slides", []), 1):
+                use(img(sl.get("image", "")), f"site_text:home slide {i}")
+        if page == "service_groups":     # their questions go with the other FAQ items
+            for g in d.get("groups", []):
+                for l in LANGS:
+                    faq("service_group", g["slug"], l, g.get(l, {}).pop("faq", []))
+        rows = {}
+        for key, v in flat(d).items():
+            parts, lang = key.split("."), ""
+            if any(p in LANGS for p in parts):
+                lang = next(p for p in parts if p in LANGS)
+                parts.remove(lang)
+            elif parts[-1][-3:] in ("_en", "_ar"):
+                lang, parts[-1] = parts[-1][-2:], parts[-1][:-3]
+            row = rows.setdefault(".".join(parts), {"page": page, "field": ".".join(parts)})
+            row["value_" + lang if lang else "value"] = ("yes" if v else "no") if isinstance(v, bool) else text(v)
+        T["site_text"].extend(rows.values())
 
 
 def products():
@@ -264,7 +303,13 @@ Notes
 - solution_pages: pages written for specific searches, at the site root.
 - site_pages: the headings and intro text of the FAQ and Glossary pages; their items are in
   faq_items (page_type faq_page) and glossary.
-- faq_items and related_links belong to articles, solution pages and the FAQ page; join on
+- site_text: the editable text of the home page (slider, figures, section headings), the About page,
+  client quotes (only those the client agreed to), the careers page and the service groups, one row
+  per field. field names the place, with list positions counted from 1 (slides.2.title is the
+  second slide's title). value_en and value_ar hold the two languages; value holds what both share,
+  such as a slide's photo or a figure's number. The service groups' questions are in faq_items
+  (page_type service_group, slug = the group).
+- faq_items and related_links belong to articles, solution pages, service groups and the FAQ page; join on
   page_type + slug + lang. related_links always point to service pages.
 - products: the catalogue as the site shows it, in the site's display order. Product names,
   descriptions and specs are English only; category and group names have Arabic.
@@ -278,9 +323,10 @@ Notes
 - images: every image the content uses, the number of rows that use it, and whether the file
   was found in the repository. Copy these files into the new CMS's media library.
 
-Not in this export: the page text written into the generator scripts themselves (home, about,
-contact, services hub, menus, buttons and the FAQ section on each service page), and the 300 px
-thumbnail copies of photos, which the new CMS can make itself.
+Not in this export: the page text written into the generator scripts or the page markup itself
+(contact, the services overview page, menus, buttons and the parts of the home and About pages that
+are not marked as editable), and the 300 px thumbnail copies of photos, which the new CMS can make
+itself.
 """
 
 
@@ -294,7 +340,8 @@ def main(out):
         sys.exit("Choose a folder outside the repository (from _build/, for example "
                  "../../../content-export), so the export is never committed or published.")
     os.makedirs(out, exist_ok=True)
-    for step in (articles, projects, showcase, services, solution_pages, faq_and_glossary, products, images):
+    for step in (articles, projects, showcase, services, solution_pages, faq_and_glossary, site_text, products,
+                 images):
         step()
     long = []
     for name, rows in T.items():
